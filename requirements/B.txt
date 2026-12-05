@@ -1,0 +1,15 @@
+# Member B — ESP32 track (Pico training/export, mock server, bench). Python 3.11 (TensorFlow/onnx2tf need <= 3.12).
+# CPU-only torch is enough on a laptop for export/inspection; real training runs on Colab/Kaggle GPU.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+ultralytics>=8.4
+onnx
+onnxruntime
+onnxslim
+pyserial
+pyyaml
+pytest
+numpy
+pillow
+# Pulled in automatically by `yolo export format=tflite`: tensorflow, onnx2tf, tf_keras, sng4onnx, onnx_graphsurgeon, ai-edge-litert
