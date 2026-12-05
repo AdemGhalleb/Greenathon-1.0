@@ -16,3 +16,10 @@ Evidence: python ai/evaluation/eda.py → 5,323 images/15,286 boxes; independent
 Next: A-03, preserve locked test membership.
 Gotchas: pytest unavailable; validated using standalone Python/Pillow/PyYAML/NumPy comparison. Pull error: error: cannot open '.git/FETCH_HEAD': Permission denied.
 
+
+## 2026-12-05 21:20 A/codex — A-03
+Done: Balanced C1 tree with 894 training-only augmented samples; test COCO ground truth and manifest validated.
+Evidence: independent Python audit → aug labels/provenance 894/894, val/test unchanged hashes, COCO 532/1407, box matches 1407, clips 24 (max 9.600001e-8 px), residual 0; manifest 12,436/12,436 hashes valid. pytest unavailable: No module named pytest.
+Next: A-04/A-05 remain before training.
+Gotchas: fish remains 46 train images after capped augmentation; report explains residual class imbalance. No test data altered.
+

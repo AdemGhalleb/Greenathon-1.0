@@ -46,3 +46,37 @@ At 128 px, nearly half the boxes have longest side under 8 px; at 96 px this ris
 Raw annotations are YOLO segmentation polygons, not detection boxes. The existing converter computes min/max polygon extrema and emits normalized `cx cy w h`. Analysis converts these back to normalized corners, then uses `scale=min(S/W,S/H)` for square letterboxing; padding does not change box dimensions. The source export and official split membership were preserved. Independent comparison across all annotations found 15,286/15,286 matching class IDs and boxes, zero coordinate discrepancies, and zero image SHA-256 mismatches between the source and local raw copy. Split image counts match 3,726/1,065/532.
 
 Limitations: this is descriptive annotation geometry, not a claim of independent-scene generalization. Existing leakage review found unresolved perceptual cross-split candidates. Image-class counts mean images containing at least one instance; empty labels remain in image totals.
+
+
+# A-03 — Balanced C1 dataset
+
+## Split and balancing protocol
+
+The derived detection dataset preserves the official Roboflow image membership: train 3,726, validation 1,065, test 532. Only training received generated samples. All original training images and labels remain present. Balancing added 894 samples, one at most per selected source image, using horizontal flip and mild brightness jitter (seed 20261205). Flip labels use cx_new=1−cx; cy, width, height and class are retained. Validation and test were not modified.
+
+| Class | Train images before | Instances before | Train images after | Instances after |
+|---|---:|---:|---:|---:|
+| animal_etc | 873 | 1630 | 1103 | 2032 |
+| animal_fish | 29 | 462 | 46 | 805 |
+| animal_shells | 235 | 456 | 352 | 779 |
+| animal_sponge | 337 | 506 | 475 | 779 |
+| animal_urchin | 859 | 2899 | 1087 | 3517 |
+| bag_plastic | 376 | 389 | 752 | 778 |
+| bottle_glass | 552 | 937 | 705 | 1182 |
+| bottle_plastic | 500 | 556 | 676 | 778 |
+| can_metal | 360 | 512 | 512 | 782 |
+| net_plastic | 387 | 410 | 732 | 778 |
+| rope_fiber | 621 | 963 | 796 | 1312 |
+| tire_rubber | 993 | 1108 | 1092 | 1208 |
+
+Residual imbalance remains by design: fish has only 46 training images after augmentation, and several classes remain below the approximate mean instance target because each source image is augmented at most once. This avoids uncontrolled duplication. Full provenance is `experiments/train_balance_provenance.json`.
+
+## COCO test ground truth
+
+`data/balanced/test_coco.json` contains 532 images and 1,407 annotations with the canonical 12 categories. Independent conversion from original YOLO labels matched all 1,407 categories and boxes. Twenty-four boxes had tiny boundary overrun from decimal rounding (maximum 9.600001e-8 px); COCO corners were clipped to image bounds and dimensions recomputed. YOLO labels remain byte-identical. The earlier count of 23 was a partial diagnostic; exhaustive per-label scan identified 24, listed in `experiments/coco_clipping_diagnostics.csv`.
+
+## Validation
+
+Independent validation: 532 images, 1,407 annotations, unique IDs, valid categories and positive in-bounds boxes; 1,407/1,407 YOLO comparisons matched after the stated clipping; residual mismatches 0. Manifest covers 12,436 files, including COCO, with 0 missing, extra, or hash-mismatched entries; manifest excludes itself. Validation/test filenames and SHA-256 hashes match the converted source exactly. `pytest tests/contracts -k c1 -q` could not run because pytest is unavailable; independent C1 checks passed.
+
+No model training was performed.

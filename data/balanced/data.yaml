@@ -1,0 +1,18 @@
+path: .
+train: images/train
+val: images/val
+test: images/test
+nc: 12
+names:
+- animal_etc
+- animal_fish
+- animal_shells
+- animal_sponge
+- animal_urchin
+- bag_plastic
+- bottle_glass
+- bottle_plastic
+- can_metal
+- net_plastic
+- rope_fiber
+- tire_rubber
