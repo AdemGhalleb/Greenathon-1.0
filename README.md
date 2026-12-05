@@ -73,7 +73,10 @@ python scripts\convert_segmentation_to_detection.py
 The converter refuses to overwrite a non-empty destination. It validates every
 source annotation, class ID, normalized box, image-label pair, and class count;
 it also preserves empty labels and writes a JSON conversion report plus seeded
-visual samples.
+visual samples. Generated split images and labels, contact sheets, and preview
+JPEGs are kept locally and excluded from Git to avoid committing thousands of
+derived files. The scripts and CSV/JSON/Markdown reports remain versioned; run
+the commands above to recreate generated files when needed.
 
 The previous perceptual-hash candidates can be expanded into pair-level
 similarity evidence, connected components, and contact sheets with:
