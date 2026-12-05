@@ -28,3 +28,8 @@ Gotchas: fish remains 46 train images after capped augmentation; report explains
 Done: Audited existing train-only balancing without regenerating samples; added figure experiments/figures/a04_train_balance.png.
 Evidence: standalone Python audit → 894 provenance entries/files; 0 flip geometry errors; val/test filenames and hashes 0 differences; YAML paths/classes valid. Train counts after: 8,328 class-image incidences and 14,730 instances. Residual instance deficits vs mean: fish 423, shells 449, sponge 449, bag 450, glass 46, plastic bottle 450, can 446, net 450, tire 20. Ultralytics unavailable so acceptance load/train check unverified.
 
+
+## 2026-12-05 A/codex — A-05
+Done: Audited and retained 60 benchmark JPEGs; no source/test files changed.
+Evidence: Pillow/CSV/SHA256 check → 60 JPEGs, all decode 640x640, all source/output hashes match manifest; each maps to unique locked test filename. Python stdlib JSON audit → COCO 532 images/1,407 annotations and valid references/positive boxes. pycocotools unavailable, loader check unverified.
+
