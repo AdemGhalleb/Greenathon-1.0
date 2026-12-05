@@ -9,3 +9,10 @@ Done: Copied the existing Roboflow v1 export to Git-ignored `data/raw/` without 
 Evidence: Python/PyYAML comparison → IDs 0–11 match both raw and converted `data.yaml`; raw splits contain 3,726/1,065/532 images and labels; copied `data.yaml` is byte-identical to Downloads source; class map committed as `221be0d`.
 Next: Resume A-00 smoke validation when pytest is available, then run A-02 at the specified 640/160/128/96 input sizes.
 Gotchas: the Roboflow `data.yaml` has `../train/images` style paths, so the original export metadata is preserved unchanged; use `data/processed/detection/data.yaml` for the validated converted dataset until a correct training copy is prepared. `TEAM_TASKS.md` remains unchanged under the explicit allowed-file list.
+
+## 2026-12-05 20:45 A/codex — A-02
+Done: EDA, polygon comparison, report and figures.
+Evidence: python ai/evaluation/eda.py → 5,323 images/15,286 boxes; independent source polygon check → 15,286 matches, zero discrepancies, zero image hash mismatches; 61,144 CSV rows. 128px median box 8.0×6.6px; 45.5% longest side <8px.
+Next: A-03, preserve locked test membership.
+Gotchas: pytest unavailable; validated using standalone Python/Pillow/PyYAML/NumPy comparison. Pull error: error: cannot open '.git/FETCH_HEAD': Permission denied.
+

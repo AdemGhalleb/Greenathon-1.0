@@ -1,0 +1,91 @@
+{
+  "images_by_split": {
+    "train": 3726,
+    "valid": 1065,
+    "test": 532
+  },
+  "instances_by_class": {
+    "animal_etc": 2366,
+    "animal_fish": 580,
+    "animal_shells": 674,
+    "animal_sponge": 698,
+    "animal_urchin": 4049,
+    "bag_plastic": 562,
+    "bottle_glass": 1364,
+    "bottle_plastic": 773,
+    "can_metal": 703,
+    "net_plastic": 617,
+    "rope_fiber": 1333,
+    "tire_rubber": 1567
+  },
+  "images_with_class": {
+    "animal_etc": 1257,
+    "animal_fish": 42,
+    "animal_shells": 342,
+    "animal_sponge": 462,
+    "animal_urchin": 1241,
+    "bag_plastic": 544,
+    "bottle_glass": 797,
+    "bottle_plastic": 693,
+    "can_metal": 500,
+    "net_plastic": 580,
+    "rope_fiber": 874,
+    "tire_rubber": 1392
+  },
+  "total_instances": 15286,
+  "box_stats": {
+    "640": {
+      "instances": 15286,
+      "width_median_px": 40.0,
+      "height_median_px": 33.00000000119999,
+      "area_median_px2": 1353.3333336226665,
+      "max_side_median_px": 45.6666666688,
+      "max_side_p10_p90_px": [
+        16.3333333312,
+        179.33333331199998
+      ],
+      "under_8px_fraction": 0.007196127175192987,
+      "under_16px_fraction": 0.09341881460159623
+    },
+    "160": {
+      "instances": 15286,
+      "width_median_px": 10.0,
+      "height_median_px": 8.250000000299998,
+      "area_median_px2": 84.58333335141666,
+      "max_side_median_px": 11.4166666672,
+      "max_side_p10_p90_px": [
+        4.0833333328,
+        44.833333327999995
+      ],
+      "under_8px_fraction": 0.37138558157791446,
+      "under_16px_fraction": 0.59511971738846
+    },
+    "128": {
+      "instances": 15286,
+      "width_median_px": 8.0,
+      "height_median_px": 6.60000000024,
+      "area_median_px2": 54.13333334490667,
+      "max_side_median_px": 9.13333333376,
+      "max_side_p10_p90_px": [
+        3.26666666624,
+        35.8666666624
+      ],
+      "under_8px_fraction": 0.45518775349993457,
+      "under_16px_fraction": 0.6647913123119195
+    },
+    "96": {
+      "instances": 15286,
+      "width_median_px": 6.0,
+      "height_median_px": 4.95000000018,
+      "area_median_px2": 30.450000006510002,
+      "max_side_median_px": 6.850000000320001,
+      "max_side_p10_p90_px": [
+        2.44999999968,
+        26.899999996800002
+      ],
+      "under_8px_fraction": 0.5447468271621091,
+      "under_16px_fraction": 0.7591259976449038
+    }
+  },
+  "source_coordinates": "normalized YOLO cx cy w h; dimensions scaled with square letterbox factor min(S/W,S/H)"
+}
