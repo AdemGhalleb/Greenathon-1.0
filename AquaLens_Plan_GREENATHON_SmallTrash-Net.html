@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>AquaLens — Plan de bataille GREENATHON 1.0 / SmallTrash-Net (ESP32)</title>
+<style>
+  @page { size: Letter; margin: 18mm 16mm 18mm 16mm; }
+  :root { --ink:#1d2327; --mute:#5b6770; --line:#d9dee2; --accent:#0f7b6c; --warn:#b4531a; --bg2:#f5f7f8; }
+  * { box-sizing: border-box; }
+  body { font-family: "Source Serif 4", "Noto Serif", Georgia, serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3, .mono, th, .chip, .kpi .lab, .kpi .val, .tl .when, .callout .tag, code, pre { font-family: "JetBrains Mono", "DejaVu Sans Mono", "Noto Sans Mono", monospace; }
+  h1 { font-size: 30pt; margin: 18px 0 6px; letter-spacing: -0.5px; }
+  h2 { font-size: 17pt; margin: 0 0 2px; }
+  h2 .num { color: var(--accent); font-size: 12pt; margin-right: 10px; }
+  h3 { font-size: 11pt; margin: 18px 0 6px; }
+  .sub { color: var(--mute); font-size: 9.5pt; margin: 0 0 14px; font-family: "Noto Sans", sans-serif; }
+  .lead { font-style: italic; color: #3c474e; font-size: 11.5pt; max-width: 75%; }
+  section { page-break-before: always; }
+  section.first { page-break-before: auto; }
+  .chip { display: inline-block; border: 1px solid var(--line); border-radius: 20px; padding: 3px 10px; font-size: 7pt; letter-spacing: .5px; color: var(--mute); margin: 0 4px 6px 0; text-transform: uppercase; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 18px 0; }
+  .kpi { padding: 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kpi .lab { font-size: 6.5pt; letter-spacing: 1px; color: var(--mute); text-transform: uppercase; }
+  .kpi .val { font-size: 9.5pt; margin-top: 6px; }
+  .kpi .val.g { color: var(--accent); }
+  .callout { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 14px 0; background: #fff; page-break-inside: avoid; }
+  .callout .tag { font-size: 7pt; letter-spacing: 2px; color: var(--mute); text-transform: uppercase; margin-bottom: 6px; }
+  .callout.warn { border-color: #e7b48f; background: #fdf6f0; }
+  .callout.warn .tag { color: var(--warn); }
+  .callout.ok { border-color: #a9d8cf; background: #f1faf8; }
+  .callout.ok .tag { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 9pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th { text-align: left; font-size: 7pt; letter-spacing: 1px; text-transform: uppercase; color: var(--mute); border-bottom: 1.5px solid var(--ink); padding: 6px 6px; font-weight: 600; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+  tr.active td { background: #eaf6f3; font-weight: 600; }
+  .tcap { font-family: "Noto Sans", sans-serif; font-size: 7.5pt; letter-spacing: 1px; text-transform: uppercase; color: var(--mute); margin-top: 16px; }
+  pre { background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 7.8pt; line-height: 1.45; white-space: pre-wrap; page-break-inside: avoid; }
+  code { font-size: 8.5pt; background: var(--bg2); padding: 0 3px; border-radius: 3px; }
+  .tl { border-left: 2px solid var(--accent); margin: 10px 0 10px 6px; padding-left: 16px; }
+  .tl .item { margin-bottom: 12px; page-break-inside: avoid; }
+  .tl .when { font-size: 7.5pt; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; }
+  .tl .what { font-weight: 700; font-family: "Noto Sans", sans-serif; font-size: 10pt; }
+  .tl .item p { margin: 2px 0 0; font-size: 9.5pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 9.5pt; page-break-inside: avoid; }
+  .box b.t { font-family: "Noto Sans", sans-serif; display: block; margin-bottom: 4px; }
+  .flow { font-family: "JetBrains Mono","DejaVu Sans Mono",monospace; font-size: 8pt; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; }
+  .flow span.s { border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; background: var(--bg2); }
+  .flow span.a { color: var(--mute); }
+  ul { margin: 6px 0; padding-left: 20px; } li { margin-bottom: 4px; }
+  .new { font-family: "JetBrains Mono","DejaVu Sans Mono",monospace; font-size: 6.5pt; color: #fff; background: var(--warn); border-radius: 3px; padding: 1px 5px; vertical-align: middle; margin-left: 6px; letter-spacing: .5px; }
+  .foot { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 10px; text-align: center; color: var(--mute); font-size: 8pt; font-family: "Noto Sans", sans-serif; }
+  .cover-rule { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COUVERTURE ============================ -->
+<section class="first">
+  <span class="chip">GREENATHON 1.0 · ENSIT Tunis</span><span class="chip">Challenge SmallTrash-Net · Underwater</span><span class="chip">5–6 décembre 2026</span>
+  <span class="chip" style="border-color:#e7b48f;color:#b4531a">Révision 2 · carte ESP32</span>
+  <h1>AquaLens</h1>
+  <p class="lead">Plan de bataille complet pour gagner le challenge de détection de déchets sous-marins — stratégie de score, contribution scientifique, déploiement sur microcontrôleur ESP32, agent IA et simulation de mission.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lab">Cible score</div><div class="val g">≈ 95 – 110 / 115</div></div>
+    <div class="kpi"><div class="lab">Fenêtre réelle</div><div class="val">≈ 23 h (13h J1 → 12h J2)</div></div>
+    <div class="kpi"><div class="lab">Contribution phare</div><div class="val">ScatterAug + AquaGain</div></div>
+    <div class="kpi"><div class="lab">Familles comparées</div><div class="val">YOLO11 → YOLO26 → D-FINE-S+DEIM</div></div>
+    <div class="kpi"><div class="lab">Carte embarquée</div><div class="val g">ESP32-WROOM-32S (38 broches) — catégorie microcontrôleur</div></div>
+    <div class="kpi"><div class="lab">Modèle embarqué</div><div class="val">AquaLens-Pico (YOLO26 réduit, TFLite Micro INT8)</div></div>
+    <div class="kpi"><div class="lab">Équipe</div><div class="val">3 membres, 3 pistes parallèles</div></div>
+    <div class="kpi"><div class="lab">Bonus simulation</div><div class="val">Stonefish + ESP32 réel dans la boucle (HIL)</div></div>
+  </div>
+
+  <div class="callout warn">
+    <div class="tag">Ce qui change par rapport à la révision 1 (Jetson Orin Nano)</div>
+    <ul>
+      <li><b>Catégorie de barème :</b> « GPU embarqué » → <b>« Microcontrôleur »</b> (niveau 1 FPS ≥ 5, latence p95 &lt; 300 ms).</li>
+      <li><b>Chaîne d'export :</b> ONNX → TensorRT <s>FP16/INT8</s> remplacée par <b>ONNX → TFLite INT8 complet → TensorFlow Lite Micro (esp-tflite-micro + ESP-NN)</b>, ESP-IDF.</li>
+      <li><b>Deux modèles au lieu d'un :</b> <b>AquaLens-Pro</b> (YOLO26n, 640 px, GPU) porte P3/P4 ; <b>AquaLens-Pico</b> (YOLO26 à échelle réduite, ~128 px en interne) porte P5. AquaLens est appliqué et ablaté sur les deux.</li>
+      <li><b>Mesures :</b> tegrastats/jtop → <b>wattmètre USB + INA219</b> ; température → <b>capteur externe DS18B20</b> (l'ESP32 classique n'a pas de capteur interne fiable).</li>
+      <li><b>Simulation et démo :</b> le moteur TensorRT gelé devient un <b>fichier .tflite INT8 gelé</b> ; la mission Stonefish envoie ses images au <b>vrai ESP32</b> par Wi-Fi (simulation avec le matériel réel dans la boucle).</li>
+      <li><b>Famille DETR :</b> uniquement pour le bonus de comparaison en validation (D-FINE-S = 10,2 M paramètres ≈ 10 Mo en INT8, plus que les 4 Mo de flash : physiquement non déployable).</li>
+    </ul>
+  </div>
+
+  <div class="callout">
+    <div class="tag">Décisions verrouillées pour cette édition</div>
+    <p style="margin:0"><b>Carte : ESP32-WROOM-32S, carte de développement 38 broches</b> (Xtensa LX6 double cœur 240 MHz, 520 Ko de SRAM, 4 Mo de flash, <b>sans PSRAM</b>, Wi-Fi intégré, pas d'interface caméra exploitée). Catégorie « Microcontrôleur » du barème. <b>Modèle phare P3/P4 :</b> YOLO26n + AquaLens (NMS-free, sans DFL). <b>Modèle embarqué P5 :</b> AquaLens-Pico, même famille (YOLO26) réduite en largeur et en résolution interne, quantifié en INT8 complet ; l'absence de NMS et de DFL dans YOLO26 est encore plus précieuse sur MCU (post-traitement = un simple seuillage en C). <b>Famille DETR de comparaison :</b> D-FINE-S avec la recette DEIM, validation seulement. <b>Bonus simulation :</b> Palier 2 via Stonefish, avec l'ESP32 physique comme détecteur de la mission.</p>
+  </div>
+</section>
+
+<!-- ============================ CONTRAINTE PHYSIQUE ============================ -->
+<section>
+  <h2><span class="num">!!</span>La contrainte physique de l'ESP32 <span class="new">NOUVEAU</span></h2>
+  <p class="sub">À lire avant tout le reste : elle dicte l'architecture de P3 à P5</p>
+
+  <table>
+    <tr><th>Ressource</th><th>ESP32-WROOM-32S</th><th>Conséquence directe</th></tr>
+    <tr><td>CPU</td><td>2 × Xtensa LX6 @ 240 MHz, sans accélérateur IA, SIMD très limité</td><td>Budget de calcul de l'ordre de <b>quelques millions de MAC par image</b> pour viser ≥ 2–5 FPS (YOLO26n à 640 px ≈ 2,5–3 GMAC, soit des centaines de fois trop)</td></tr>
+    <tr><td>SRAM</td><td>520 Ko au total ; ~280–300 Ko de tas réellement libres ; plus grand bloc contigu bien plus petit</td><td>Zone de travail TFLM (« tensor arena ») visée <b>≤ 100 Ko</b>, plafond pratique ~150 Ko, à vérifier avec <code>idf.py size</code> et <code>heap_caps_get_largest_free_block()</code></td></tr>
+    <tr><td>PSRAM</td><td><b>Aucune</b> sur le WROOM-32S (à confirmer dans le journal de démarrage à J1 13h)</td><td>Une image 640×640×3 non compressée = <b>1,23 Mo, plus que toute la SRAM</b> : elle ne peut jamais exister en entier en mémoire</td></tr>
+    <tr><td>Flash</td><td>4 Mo (SPI, projetée en mémoire via le cache)</td><td>Poids du modèle en flash (≤ ~500 Ko visés) + partition LittleFS pour les images JPEG du banc de mesure</td></tr>
+    <tr><td>Wi-Fi / BT</td><td>802.11 b/g/n intégré</td><td>Entrée d'images pour la démo et la simulation ; la pile Wi-Fi prend ~50–80 Ko de SRAM, à désactiver pendant la mesure officielle</td></tr>
+    <tr><td>Température</td><td>Pas de capteur interne exploitable sur l'ESP32 classique</td><td>Sonde externe DS18B20 collée sur le capot métallique du module</td></tr>
+  </table>
+
+  <h3>La réponse : un pipeline 640 → interne en flux, sans jamais stocker l'image</h3>
+  <div class="flow">
+    <span class="s">JPEG 640×640 (flash ou Wi-Fi)</span><span class="a">→</span>
+    <span class="s">Décodage JPEG à l'échelle 1/4 (TJpgDec en ROM, esp_jpeg)</span><span class="a">→</span>
+    <span class="s">160×160, bloc par bloc</span><span class="a">→</span>
+    <span class="s">Redimensionnement + quantification INT8 à la volée</span><span class="a">→</span>
+    <span class="s">Tenseur 128×128×3 int8 (49 Ko)</span><span class="a">→</span>
+    <span class="s">AquaLens-Pico (TFLM)</span><span class="a">→</span>
+    <span class="s">Seuillage en C (~336 candidats, pas de NMS)</span><span class="a">→</span>
+    <span class="s">Boîtes reprojetées en coordonnées 640×640</span>
+  </div>
+  <p>L'image envoyée à la carte est bien en <b>640×640</b>, comme l'impose le §7. La réduction se fait <b>dans le domaine DCT pendant le décodage</b> (TJpgDec sait décoder directement à 1/2, 1/4 ou 1/8). Le décodeur évite ainsi la plus grande partie de l'IDCT et ne garde que quelques blocs 8×8 en mémoire à la fois. Les boîtes sont rendues en coordonnées 640×640 : les métriques sont donc directement comparables au jeu de test.</p>
+
+  <div class="callout warn">
+    <div class="tag">Question au jury dès 13h00 J1 (B)</div>
+    <p style="margin:0">« Notre carte n'a que 520 Ko de SRAM, sans PSRAM. Nous lui fournissons des images 640×640 et la réduction fait partie du pipeline embarqué mesuré. Le réseau, lui, travaille sur 128×128 en interne. Est-ce conforme au §7 ? » Faire acter la réponse par écrit (message ou photo) et la citer dans le rapport. <b>Si le jury exige un tenseur 640×640 en entrée du réseau :</b> c'est physiquement impossible sur cette carte (1,23 Mo &gt; 520 Ko). On le documente comme limite matérielle chiffrée, on garde le même pipeline, et on prévoit le repli « inférence par tuiles » décrit en P5.</p>
+  </div>
+
+  <div class="callout">
+    <div class="tag">Piège d'écart entraînement/inférence</div>
+    <p style="margin:0">Une réduction par décodage JPEG à l'échelle 1/4 ne donne pas exactement le même résultat qu'un <code>cv2.resize</code>. AquaLens-Pico doit être <b>entraîné et évalué sur PC avec la même chaîne</b> : encodage JPEG à la qualité utilisée par la carte, décodage réduit (<code>PIL.Image.draft('RGB', (160,160))</code>, qui utilise la réduction DCT de libjpeg), puis le même redimensionnement 160→128. Écrire une seule fonction <code>pico_preprocess()</code>, utilisée à la fois par l'entraînement, l'évaluation sur PC et le banc de vérification du firmware.</p>
+  </div>
+</section>
+
+<!-- ============================ 00 THÈSE ============================ -->
+<section>
+  <h2><span class="num">00</span>Thèse de victoire</h2>
+  <p class="sub">Où gagner les points, et dans quel ordre</p>
+  <p>Le barème est écrasé vers deux lignes : <b>P3 — Contribution scientifique (30 pts)</b> et <b>P5 — Embarqué &amp; énergie (30 pts)</b>. À elles deux, elles font 60 % de la note. P6 (Agent IA, facultatif, 10 pts) et les bonus (+15) apportent du prestige ; ils ne sont pas le cœur du score.</p>
+
+  <div class="callout">
+    <div class="tag">Thèse</div>
+    <p style="margin:0">Sécuriser P1-P2-P4-P5-P7 (60 pts) <b>avant</b> d'investir dans la contribution différenciante P3. Utiliser ensuite tout le temps restant pour les bonus, dans l'ordre : simulation (+10) → agent IA (10 pts) → multi-architecture (+5). Ne jamais sacrifier P5 pour P6 : P6 est facultatif, P5 ne l'est pas et vaut 3× plus. <b>Avec un ESP32, P5 n'est plus « mécanique » :</b> c'est la piste la plus risquée techniquement. Elle démarre donc à la première minute, en parallèle de tout le reste.</p>
+  </div>
+
+  <p><b>Architecture à deux étages.</b> Aucun détecteur raisonnable à 640 px ne tient dans 520 Ko de SRAM. On sépare donc proprement les rôles, et on le déclare tel quel dans le rapport :</p>
+  <table>
+    <tr><th>Modèle</th><th>Réseau</th><th>Où il tourne</th><th>Porte les points</th></tr>
+    <tr><td><b>AquaLens-Pro</b></td><td>YOLO26n + ScatterAug + AquaGain, 640 px</td><td>GPU d'entraînement</td><td>P3 (ablation complète 5 variantes × seeds), P4 (soumission COCO), bonus multi-archi</td></tr>
+    <tr class="active"><td><b>AquaLens-Pico</b></td><td>YOLO26 à échelle réduite (largeur ×0,0625–0,125, entrée interne 96–160) + ScatterAug + AquaGain, INT8 complet</td><td>ESP32-WROOM-32S</td><td>P5 (30 pts), démo live, simulation HIL ; ablation réduite A vs E × 3 seeds, qui prouve que la contribution survit sur MCU</td></tr>
+  </table>
+
+  <p>AquaLens reste le bon choix de contribution, et il l'est encore plus sur MCU. ScatterAug ne coûte rien à l'inférence. AquaGain ne coûte que quelques milliers de MAC et n'utilise que des opérateurs supportés par TFLite Micro (MEAN, CONV_2D, LOGISTIC, MUL, ADD, DEPTHWISE_CONV_2D). Sur un microcontrôleur, où l'on ne peut pas « acheter » de la précision avec un backbone plus gros, un gain de robustesse qui ne coûte rien est l'argument le plus fort possible.</p>
+
+  <p>Le facteur « wow » ne vient pas d'un slide. Il vient d'une <b>démonstration live falsifiable</b> (section ★★) : <b>deux ESP32 à quelques euros</b>, l'un avec le Pico de base, l'autre avec AquaLens-Pico, regardent le même bac d'eau que l'on trouble en direct.</p>
+</section>
+
+<!-- ============================ 01 CARTE DU SCORE ============================ -->
+<section>
+  <h2><span class="num">01</span>Carte du score</h2>
+  <p class="sub">100 points + 15 de bonus — chaque ligne, son action</p>
+  <div class="tcap">Priorisation effort → points</div>
+  <table>
+    <tr><th>Partie</th><th>Pts</th><th>Risque</th><th>Notre action</th></tr>
+    <tr><td>P1 Données</td><td>5</td><td>Faible</td><td>EDA (avec la taille des boîtes <b>après réduction à 128 px</b>) + rééquilibrage + split test figé, J1, 1h</td></tr>
+    <tr><td>P2 Baseline</td><td>5</td><td>Faible</td><td>YOLO11s nu, zéro modification, log CSV</td></tr>
+    <tr><td>P3 Contribution</td><td>30</td><td>Élevé</td><td>AquaLens sur YOLO26n (Pro) ; réplication A vs E sur Pico, voir ★</td></tr>
+    <tr><td>P4 Jeu de test</td><td>10</td><td>Faible</td><td>Soumission COCO JSON d'AquaLens-Pro dès J1 au soir, puis mises à jour (5 envois max)</td></tr>
+    <tr class="active"><td>P5 Embarqué</td><td>30</td><td><b>Élevé</b></td><td>Chaîne ESP-IDF + TFLM validée à J1 13h, premier Pico INT8 sur la carte à J1 17h, catégorie MCU</td></tr>
+    <tr><td>P6 Agent IA</td><td>10</td><td>Moyen</td><td>n8n : runs d'ablation + <b>flash et mesure automatiques sur l'ESP32</b> → Pareto avec des mesures matérielles réelles</td></tr>
+    <tr><td>P7 Rapport/pitch</td><td>10</td><td>Faible</td><td>Rapport rédigé en continu, pitch chronométré 5×</td></tr>
+    <tr><td>Bonus multi-archi</td><td>+5</td><td>Faible</td><td>YOLO11, YOLO26, D-FINE-S+DEIM comparés en validation sur GPU</td></tr>
+    <tr><td>Bonus simulation</td><td>+10</td><td>Moyen</td><td>Rejeu de mission (palier 1), puis Stonefish avec l'ESP32 dans la boucle (palier 2)</td></tr>
+  </table>
+
+  <div class="tcap">Projection P5 réaliste sur ESP32 (à confirmer par les mesures J1)</div>
+  <table>
+    <tr><th>Critère P5</th><th>Pts</th><th>Visé</th><th>Condition</th></tr>
+    <tr><td>Export adapté (TFLite INT8)</td><td>3</td><td>3</td><td>Export Ultralytics → TFLite INT8 complet, puis tableau C</td></tr>
+    <tr><td>Tourne sur la carte</td><td>3</td><td>3</td><td>Validé dès J1 17h</td></tr>
+    <tr><td>FPS (MCU : ≥5 · 2–5 · 0,5–2 · &lt;0,5)</td><td>6</td><td>4 → 6</td><td>Niveau 2 sécurisé (≤ ~10 MMAC) ; niveau 1 si la grille de dimensionnement le permet</td></tr>
+    <tr><td>Latence p95 (&lt;300 · 300–1000 · &gt;1000 ms)</td><td>4</td><td>4</td><td>p95 &lt; 300 ms de bout en bout</td></tr>
+    <tr><td>RAM + taille modèle</td><td>3</td><td>3</td><td>Mesurées par <code>heap_caps_*</code> et <code>idf.py size</code></td></tr>
+    <tr><td>Énergie (W, J/image, FPS/W)</td><td>5</td><td>5</td><td>Wattmètre USB + INA219 en recoupement</td></tr>
+    <tr><td>Température / throttling</td><td>2</td><td>2</td><td>DS18B20, 15 min en continu, fréquence CPU fixée</td></tr>
+    <tr><td>Précision après quantification</td><td>2</td><td>2</td><td>mAP FP32 vs INT8 mesuré sur PC + concordance carte/PC</td></tr>
+    <tr><td>Complexité (MAC, params)</td><td>2</td><td>2</td><td>Comptés sur le graphe exporté</td></tr>
+    <tr><td><b>Total</b></td><td>30</td><td><b>28 – 30</b></td><td>Si la question 640 du jury est tranchée favorablement</td></tr>
+  </table>
+
+  <div class="callout">
+    <div class="tag">Règle d'arbitrage</div>
+    <p style="margin:0">Une partie non rendue vaut 0 mais n'empêche pas d'être classé sur les autres (§9). Ne jamais bloquer sur une partie difficile : si P6 ou le bonus simulation prend du retard, on le dépose incomplet et on protège P3/P5/P7.</p>
+  </div>
+</section>
+
+<!-- ============================ 02 HORLOGE ============================ -->
+<section>
+  <h2><span class="num">02</span>Horloge de mission</h2>
+  <p class="sub">23 heures réelles, du coup d'envoi à la remise des livrables</p>
+  <div class="tcap">Équipe de 3 — 3 pistes parallèles</div>
+  <table>
+    <tr><th>Membre</th><th>Piste</th><th>Possède</th><th>Livre à</th></tr>
+    <tr><td>A — ML/Data</td><td>Données + modèles GPU</td><td>P1 (équilibrage, split figé, <code>pico_preprocess()</code> partagé), P2 baseline, P3 AquaLens-Pro (variantes A–E, seeds), run DETR bonus, soumissions P4</td><td>Split + fonction de prétraitement → B ; lignes de résultats → tracker de C</td></tr>
+    <tr><td>B — Embarqué ESP32</td><td>Pico + firmware + énergie</td><td>Entraînement et dimensionnement d'AquaLens-Pico, export INT8, firmware ESP-IDF/TFLM, banc de mesure, câblage capteurs, créneau jury J2</td><td>Un seul <code>.tflite</code> INT8 gelé + firmware gelé → C (même artefact pour la démo et la simulation)</td></tr>
+    <tr><td>C — Systèmes/Récit</td><td>Agent + simulation + pitch</td><td>N-LOOP (orchestrateur + n8n, y compris l'étape flash et mesure), Pareto auto, mission Stonefish avec ESP32 dans la boucle, rapport, pitch</td><td>Dossier final et démo</td></tr>
+  </table>
+
+  <div class="tl">
+    <div class="item"><div class="when">J1 — 13h00</div><div class="what">Lancement</div>
+      <p>Base Roboflow téléchargée, dépôt Git + structure projet, EDA immédiate (A). <b>B :</b> installe ESP-IDF v5.x + <code>esp-tflite-micro</code>, flashe l'exemple <code>person_detection</code> (valide toute la chaîne et donne une <b>latence étalon</b> de la carte), vérifie l'absence de PSRAM dans le journal de démarrage, teste le câble USB (câble de données, pas de charge seule) et le pilote CP210x/CH340. B pose la <b>question 640×640 au jury</b>. C démarre l'environnement Docker Stonefish/ROS2.</p></div>
+    <div class="item"><div class="when">J1 — 14h00</div><div class="what">P1 bouclé</div>
+      <p>Classes comptées, rééquilibrage choisi, split train/val/test figé avec manifeste SHA-256 (A). Statistique clé pour B : <b>taille médiane des boîtes après réduction 640→128</b>. Elle tranche la résolution interne du Pico (96, 128 ou 160). <code>pico_preprocess()</code> est livrée à B.</p></div>
+    <div class="item"><div class="when">J1 — 14h–16h</div><div class="what">P2 baseline (A) ∥ premier Pico (B)</div>
+      <p>A entraîne YOLO11s nu (P2). B entraîne en parallèle un <b>YOLO26-pico de base</b> (yaml réduit, depuis zéro, peu d'epochs : quelques minutes par run vu sa taille), exporte en TFLite INT8 et inspecte la liste des opérateurs avec un script. B coupe le graphe avant toute sélection top-k si l'export en contient une (TOPK_V2 n'est pas dans TFLM).</p></div>
+    <div class="item"><div class="when">J1 — 17h00</div><div class="what">Jalon critique : le Pico tourne sur l'ESP32 ∥ soumission P4 n°1</div>
+      <p>B : premier modèle sur la carte, latence et RAM mesurées. <b>P5 est dérisqué à J1 17h, pas à J2.</b> A : premières prédictions test déposées, un score non nul est acquis tôt.</p></div>
+    <div class="item"><div class="when">J1 — 17h–23h</div><div class="what">Cœur de P3 ∥ grille de dimensionnement du Pico</div>
+      <p>A : ScatterAug puis AquaGain devant YOLO26n, ablation multi-seeds. B : pipeline firmware complet (JPEG 640 → décodage 1/4 → tenseur int8 → TFLM → seuillage), mode banc qui lit les JPEG en LittleFS, protocole de sortie série. C lance la <b>grille de dimensionnement</b> du Pico (entrée {96, 128, 160} × largeur {0,0625 ; 0,125}) via N-LOOP, avec flash et mesure de latence réelle sur la carte pour chaque point.</p></div>
+    <div class="item"><div class="when">J1 — 23h–01h</div><div class="what">Gel des choix</div>
+      <p>A gèle AquaLens-Pro (YOLO26n+E) et lance D-FINE-S+DEIM en tâche de fond (bonus). B choisit le point de la grille (premier critère : p95 &lt; 300 ms, puis mAP max) et lance Pico-A et Pico-E × 3 seeds. C bâtit le rejeu léger ROS2 (palier 1), d'abord avec l'interpréteur TFLite sur PC.</p></div>
+    <div class="item"><div class="when">J1 nuit — rotation</div><div class="what">Sommeil par roulement</div>
+      <p>Rotation de 2h par personne entre 00h et 06h. Les jobs d'ablation et du Pico tournent ; aucune piste ne reste plus de quelques minutes sans surveillance.</p></div>
+    <div class="item"><div class="when">J2 — 02h–07h</div><div class="what">DETR bonus + Stonefish câblé</div>
+      <p>D-FINE-S+DEIM termine (A). C branche la caméra Stonefish → pont ROS2 → JPEG en Wi-Fi → ESP32 → détections renvoyées, d'abord avec un Pico provisoire.</p></div>
+    <div class="item"><div class="when">J2 — 07h00</div><div class="what">Gel final — point de synchro B→C</div>
+      <p>AquaLens-Pico INT8 final gelé. Perte de mAP après quantification mesurée, concordance des sorties carte/PC vérifiée sur 20 images. ESP32 n°1 = Pico de base, ESP32 n°2 = AquaLens-Pico. Le même <code>.tflite</code> et le même firmware partent chez C pour la simulation : plus jamais deux modèles différents entre la démo et le banc de mesure.</p></div>
+    <div class="item"><div class="when">J2 — 08h30</div><div class="what">Répétition du créneau de mesure</div>
+      <p>Répétition à blanc des 15 minutes : wattmètre USB branché, INA219 et DS18B20 qui journalisent, Wi-Fi coupé, script de mesure de bout en bout testé (B).</p></div>
+    <div class="item"><div class="when">J2 — 09h–12h</div><div class="what">Créneau officiel de mesure embarquée</div>
+      <p>FPS, latence p50/p95, RAM, énergie, température devant un membre du jury. B présente, A et C en soutien.</p></div>
+    <div class="item"><div class="when">J2 — 12h–13h</div><div class="what">Dépôt des livrables</div>
+      <p>Dernière soumission P4 (fusion WBF des seeds d'AquaLens-Pro) par A. Dossier compressé : modèles .pt/.onnx/.tflite (Pro et Pico), firmware, code, seeds, Pareto, schéma de l'agent, rapport PDF de 10 pages. Assemblage par C.</p></div>
+    <div class="item"><div class="when">J2 — 13h–16h</div><div class="what">Pitch</div>
+      <p>5 minutes chronométrées, deux ESP32 face au bac d'eau trouble + mission Stonefish en direct (section ★★).</p></div>
+  </div>
+</section>
+
+<!-- ============================ P1 ============================ -->
+<section>
+  <h2><span class="num">P1</span>Préparation des données</h2>
+  <p class="sub">5 points — mécanique, à ne jamais perdre</p>
+  <p>Première action : un EDA de 15 minutes. On relève le nombre d'images, la distribution des classes, la taille des boîtes et les niveaux de turbidité visibles à l'œil. <b>Ajout ESP32 :</b> on trace l'histogramme des tailles de boîtes <b>après réduction à 96, 128 et 160 px</b>. Si la médiane tombe sous ~8 px à 128, on monte à 160 px ou on passe aux tuiles (voir P5). Le cahier des charges indique que « les objets sont bien visibles », ce qui va dans le bon sens.</p>
+  <table>
+    <tr><th>Exigence</th><th>Action concrète</th></tr>
+    <tr><td>Équilibrage obligatoire</td><td>Sur-échantillonnage des classes rares + augmentations ciblées (mosaïque orientée classe rare, copy-paste d'instances rares). Répartition avant/après dans le rapport (2 pts). Le même jeu équilibré sert au Pro et au Pico.</td></tr>
+    <tr><td>Jeu de test jamais vu</td><td>~10–15 % des images extraites avant tout entraînement, stratifiées par classe, dossier verrouillé</td></tr>
+    <tr><td>Prétraitement sous-marin</td><td>Gray-World + CLAHE sur le canal L (Lab) comme baseline de comparaison ; AquaGain la remplace par une version apprise (voir ★). Pour le Pico, la chaîne de réduction <code>pico_preprocess()</code> fait partie du prétraitement documenté.</td></tr>
+    <tr><td>Images du banc de mesure</td><td>60 JPEG 640×640 tirés du jeu de test (qualité fixe, ~30–40 Ko chacun, ≈ 2 Mo), copiés en partition LittleFS de l'ESP32 pour la mesure officielle</td></tr>
+  </table>
+  <p><b>Donnée externe déclarable :</b> BePLi Dataset v2 (litière plastique de plage, 13 classes) sert de <b>test de généralisation déclaré</b>, pas de pré-entraînement (domaine trop différent). Repli si le temps manque : citer TrashCan 1.0 / Trash-ICRA19 dans l'état de l'art.</p>
+</section>
+
+<!-- ============================ P2-P3 ============================ -->
+<section>
+  <h2><span class="num">P2–P3</span>Modèles &amp; familles : l'arbre de décision matériel</h2>
+  <p class="sub">10 pts (baseline) — le choix de famille conditionne tout P5 (30 pts)</p>
+
+  <div class="callout ok">
+    <div class="tag">Ligne retenue pour cette édition</div>
+    <p style="margin:0">Carte = ESP32-WROOM-32S : la ligne « Microcontrôleur » ci-dessous est active, les deux autres restent en référence. <b>Modèle P3/P4 :</b> YOLO26n + AquaLens. <b>Modèle P5 :</b> AquaLens-Pico = <b>YOLO26 à échelle réduite</b>. Le cahier des charges autorise « toutes les tailles d'un même réseau », et l'échelle exacte (largeur, profondeur, résolution interne) est déclarée dans le rapport. Pourquoi YOLO26 plutôt que YOLO11 sur MCU : la tête NMS-free et sans DFL donne des sorties directement exploitables. À 128 px, il y a 16² + 8² + 4² = <b>336 candidats</b> à seuiller en C, sans NMS ni softmax-intégrale, ce qui fait des millisecondes et des octets économisés sur une carte qui n'en a pas. Si un bloc d'attention (C2PSA) produit un opérateur non supporté par TFLM, on le retire du yaml Pico et on déclare la variante.</p>
+  </div>
+
+  <p><b>Erreur à ne pas commettre :</b> vouloir déployer une famille DETR. D-FINE-S (10,2 M paramètres) pèse ≈ 10 Mo même en INT8 : plus que les 4 Mo de flash. RF-DETR-Nano (30,5 M) encore plus. Ces familles ne servent qu'au bonus de comparaison, sur GPU.</p>
+
+  <div class="tcap">Arbre de décision par carte embarquée</div>
+  <table>
+    <tr><th>Carte</th><th>Modèle déployé (P5)</th><th>Export</th><th>Famille bonus</th></tr>
+    <tr><td>GPU embarqué (Jetson)</td><td>YOLO26n/s + AquaLens</td><td>ONNX → TensorRT FP16/INT8</td><td>RF-DETR-Nano / D-FINE en TensorRT</td></tr>
+    <tr><td>Monocarte / smartphone</td><td>YOLO11n/YOLO26n + AquaLens</td><td>NCNN ou TFLite INT8</td><td>Comparaison DETR hors-ligne seulement</td></tr>
+    <tr class="active"><td>Microcontrôleur (ESP32-WROOM-32S) — retenu</td><td>AquaLens-Pico : YOLO26 réduit (largeur ×0,0625–0,125, entrée interne 96–160) + AquaGain complet</td><td>Ultralytics → TFLite INT8 complet (calibration 200 images) → tableau C (<code>xxd</code>) → esp-tflite-micro + ESP-NN, ESP-IDF</td><td>Comparaison YOLO11/YOLO26/D-FINE+DEIM en validation sur GPU seulement</td></tr>
+  </table>
+
+  <div class="tcap">Grille de dimensionnement d'AquaLens-Pico (mesurée à J1 17h–23h, pas devinée)</div>
+  <table>
+    <tr><th>Point</th><th>Entrée interne</th><th>Largeur</th><th>Ordre de grandeur MAC*</th><th>Objectif</th></tr>
+    <tr><td>P-96s</td><td>96</td><td>×0,0625</td><td>~3–5 M</td><td>Niveau FPS 1 probable, précision faible sur petits objets</td></tr>
+    <tr><td>P-128s</td><td>128</td><td>×0,0625</td><td>~5–9 M</td><td><b>Point de départ recommandé</b></td></tr>
+    <tr><td>P-128m</td><td>128</td><td>×0,125</td><td>~15–30 M</td><td>Plus précis ; vérifier p95 &lt; 300 ms</td></tr>
+    <tr><td>P-160s</td><td>160</td><td>×0,0625</td><td>~8–14 M</td><td>Si l'EDA montre des objets trop petits à 128 ; surveiller l'arena</td></tr>
+  </table>
+  <p style="font-size:8.5pt;color:#5b6770">* Estimations extrapolées depuis le coût de YOLO26n à 640 px. Les chiffres à citer sont ceux mesurés sur la carte et comptés sur le graphe exporté. La latence étalon de <code>person_detection</code> (J1 13h) donne le débit réel en MAC/s de notre ESP32.</p>
+
+  <p><b>P2 — baseline :</b> un seul réseau, entraîné sans aucune modification. Recommandé : <b>YOLO11s</b> (famille 1, « référence légère »). Le Pico de base (variante Pico-A) sert de baseline <i>embarquée</i> pour l'ablation réduite et la démo.</p>
+</section>
+
+<!-- ============================ ★ AQUALENS ============================ -->
+<section>
+  <h2><span class="num">★</span>AquaLens — la contribution phare</h2>
+  <p class="sub">P3 · 30 points · ScatterAug (augmentation physique) + AquaGain (bloc appris)</p>
+  <p>Originalité (5 pts) : la plupart des méthodes d'amélioration sous-marine (FUnIE-GAN, UWCNN, Ucolor, Semi-UIR…) optimisent une qualité perceptuelle avec une perte de reconstruction, ce qui exige des paires d'images propres/dégradées, indisponibles ici. AquaLens optimise <b>directement la perte de détection</b> : c'est un correcteur minuscule, entraîné de bout en bout avec le détecteur. <b>Nouvel argument ESP32 :</b> ces méthodes pèsent de 1,9 à 7 M paramètres, des centaines de fois le budget d'un microcontrôleur. AquaGain, avec quelques dizaines de paramètres, est à notre connaissance la seule famille de correction qui tienne dans un MCU.</p>
+
+  <h3>1. ScatterAug — augmentation physique à l'entraînement</h3>
+  <p>Simulation de diffusion inspirée du modèle de formation d'image de Jaffe–McGlamery (Sea-thru, PHISWID / π-SUB), appliquée en ligne pendant l'entraînement. Coût d'inférence nul, donc identique sur GPU et sur ESP32 :</p>
+<pre>I_c(x) = J_c(x) · t_c(x) + B_c · (1 − t_c(x)),      c ∈ {R,G,B}
+t_c(x) = exp(−β_c · d(x))     # transmission dépendant de la profondeur
+
+# à chaque image d'entraînement (probabilité p≈0.5) :
+β_R, β_G, β_B ~ U(plages typiques eau trouble)       # atténuation différentielle (rouge >> bleu)
+B_c            ~ U(gamme lumière de voile)            # backscatter / veiling light
+d(x)           = champ de profondeur synthétique (gradient + bruit de Perlin)
+I_aug = J · t + B · (1 − t)     # turbidité/contraste ADDITIONNELS
+# Pico : ScatterAug est appliqué AVANT pico_preprocess() (sur l'image 640), comme dans la réalité</pre>
+
+  <h3>2. AquaGain — bloc de correction couleur/contraste appris</h3>
+  <p>Première couche du détecteur. Quelques dizaines de paramètres. Uniquement des opérateurs standards supportés par TFLite Micro : la même définition sert au Pro et au Pico.</p>
+<pre>class AquaGain(nn.Module):
+    """Correction adaptative par image : gain/biais par canal + contraste local."""
+    def __init__(self, c=3, r=4):
+        super().__init__()
+        self.pool = nn.AdaptiveAvgPool2d(1)                       # TFLM : MEAN
+        self.fc = nn.Sequential(
+            nn.Conv2d(c, c * r, 1), nn.ReLU(inplace=True),        # TFLM : CONV_2D (+ReLU fusionné)
+            nn.Conv2d(c * r, c * 2, 1),                           # -> gain (c) + biais (c)
+        )
+        self.local = nn.Conv2d(c, c, 3, padding=1, groups=c)      # TFLM : DEPTHWISE_CONV_2D
+
+    def forward(self, x):
+        g = self.fc(self.pool(x))
+        gain, bias = g.chunk(2, dim=1)                            # TFLM : SPLIT / STRIDED_SLICE
+        gain = torch.sigmoid(gain) * 2.0                          # TFLM : LOGISTIC, MUL — plage [0, 2]
+        x = x * gain + bias                                       # TFLM : MUL, ADD
+        return x + 0.1 * self.local(x)                            # résiduel de contraste local
+
+# Insertion : stem = nn.Sequential(AquaGain(), backbone_stem)
+# Perte = perte de détection standard. Aucune perte de reconstruction.</pre>
+  <p><b>Point d'attention INT8 :</b> la multiplication <code>x · gain</code> est la couche la plus sensible à la quantification (dynamique qui varie d'une image à l'autre). Le jeu de calibration doit inclure des images très troubles <i>et</i> claires. Si la perte INT8 du Pico-E dépasse celle du Pico-A de plus d'~1 point, il faut tenter une petite passe d'entraînement avec quantification simulée (QAT) sur 5–10 epochs avant de geler.</p>
+
+  <h3>3. Tableau d'ablation (le cœur des points P3)</h3>
+  <div class="tcap">AquaLens-Pro (YOLO26n, 640) : 5 variantes × 3–5 seeds</div>
+  <table>
+    <tr><th>Variante</th><th>ScatterAug</th><th>AquaGain</th><th>Rôle</th></tr>
+    <tr><td>A — Baseline (= P2)</td><td>—</td><td>—</td><td>Référence du gain mAP (6 pts)</td></tr>
+    <tr><td>B — CLAHE fixe</td><td>—</td><td>CLAHE classique</td><td>« Appris » bat « classique fixe »</td></tr>
+    <tr><td>C — ScatterAug seul</td><td>✓</td><td>—</td><td>Isole l'augmentation</td></tr>
+    <tr><td>D — AquaGain seul</td><td>—</td><td>✓</td><td>Isole le bloc appris</td></tr>
+    <tr><td>E — AquaLens complet</td><td>✓</td><td>✓</td><td>Modèle retenu pour P4</td></tr>
+  </table>
+  <div class="tcap">AquaLens-Pico (ESP32) : ablation réduite <span class="new">NOUVEAU</span></div>
+  <table>
+    <tr><th>Variante</th><th>Seeds</th><th>Mesuré</th><th>Rôle</th></tr>
+    <tr><td>Pico-A (nu)</td><td>3</td><td>mAP FP32 + INT8, latence carte</td><td>Baseline embarquée, ESP32 n°1 de la démo</td></tr>
+    <tr><td>Pico-E (AquaLens)</td><td>3</td><td>mAP FP32 + INT8, latence carte</td><td>Modèle P5, ESP32 n°2 de la démo</td></tr>
+    <tr><td>Pico-C / Pico-D</td><td>1–3 si le temps le permet</td><td>mAP INT8</td><td>Ablation complète sur MCU (bonus de crédibilité)</td></tr>
+  </table>
+  <p>Message du rapport : <b>« le gain d'AquaLens se transfère du GPU au microcontrôleur, pour un surcoût de latence mesuré de X ms (&lt; 1 %) ».</b> Les petits modèles profitent souvent davantage de ce genre de correction : un Pico qui gagne plus que le Pro serait un résultat à mettre en avant.</p>
+</section>
+
+<!-- ============================ RIGUEUR ============================ -->
+<section>
+  <h2><span class="num">—</span>Rigueur statistique</h2>
+  <p class="sub">4 pts dédiés + condition de crédibilité pour tout P3</p>
+  <p>Pour chaque variante : 3 seeds minimum (5 si le temps GPU le permet, en priorité la variante E). On reporte la moyenne ± l'écart-type de mAP50-95, de mAP50 et du rappel. La seed fixe l'initialisation, l'ordre de mélange et les augmentations stochastiques (ScatterAug inclus). Le Pico, très petit, s'entraîne vite : ses 3 seeds coûtent peu, il n'y a aucune raison de s'en priver.</p>
+<pre># log unique (CSV ou SQLite), consommé par l'agent n8n §P6 — colonnes matérielles ajoutées pour le Pico
+run_id, model, variant, seed, imgsz, width, mAP50, mAP50_95, recall, mAP50_95_int8, lat_p50_ms, lat_p95_ms, arena_kb, flash_kb, mJ_per_img
+"E-s1",  "pro",  "aqualens_full", 1, 640, 0.25,   0.71, 0.452, 0.68, -,     -,   -,   -,   -,   -
+"PE-s1", "pico", "aqualens_full", 1, 128, 0.0625, 0.52, 0.281, 0.55, 0.274, 142, 151, 96,  310, 95</pre>
+  <p style="font-size:8.5pt;color:#5b6770">Les valeurs ci-dessus illustrent seulement le format : ce ne sont pas des prédictions.</p>
+  <p>Si le temps presse : réduire les epochs plutôt que le nombre de seeds. 3 seeds à 60 epochs se défendent mieux qu'1 seed à 200 epochs.</p>
+</section>
+
+<!-- ============================ P5 ============================ -->
+<section>
+  <h2><span class="num">P5</span>Déploiement embarqué &amp; efficacité énergétique — ESP32</h2>
+  <p class="sub">30 points — mesurés en direct par le jury, catégorie Microcontrôleur</p>
+  <div class="tcap">Barème FPS / latence p95 par catégorie (§7)</div>
+  <table>
+    <tr><th>Catégorie</th><th>FPS niv. 1/2/3/4</th><th>Latence p95 (ms)</th></tr>
+    <tr><td>GPU embarqué (Jetson)</td><td>≥30 · 15–30 · 5–15 · &lt;5</td><td>&lt;40 · 40–100 · &gt;100</td></tr>
+    <tr><td>Monocarte / smartphone</td><td>≥10 · 5–10 · 2–5 · &lt;2</td><td>&lt;150 · 150–500 · &gt;500</td></tr>
+    <tr class="active"><td>Microcontrôleur — ESP32 (notre ligne)</td><td>≥5 · 2–5 · 0,5–2 · &lt;0,5</td><td>&lt;300 · 300–1000 · &gt;1000</td></tr>
+  </table>
+
+  <h3>Chaîne d'export et firmware</h3>
+<pre># 1. Export (PC)
+yolo export model=pico_E.pt format=tflite int8=True imgsz=128 data=calib.yaml   # calibration ~200 images, via pico_preprocess()
+python tools/inspect_ops.py pico_E_full_integer_quant.tflite                     # liste des opérateurs vs TFLM : aucun inconnu toléré
+xxd -i pico_E_int8.tflite > firmware/main/model_data.cc                         # poids en flash (const, alignas(16))
+
+# 2. Firmware ESP-IDF v5.x (composants : esp-tflite-micro, esp-nn, esp_jpeg, littlefs)
+#    - CPU fixé à 240 MHz, gestion d'énergie dynamique désactivée (pas de changement de fréquence pendant la mesure)
+#    - tensor arena statique (.bss), taille réglée au plus juste via interpreter.arena_used_bytes()
+#    - MicroMutableOpResolver avec uniquement les opérateurs listés par inspect_ops.py
+#    - mode BENCH : lit les 60 JPEG en LittleFS, Wi-Fi coupé, boucle N fois, imprime une ligne CSV par image
+#    - mode DEMO  : reçoit les JPEG en TCP sur le Wi-Fi, renvoie les boîtes en JSON, LED/buzzer sur détection
+idf.py set-target esp32 && idf.py build flash monitor</pre>
+
+  <h3>Protocole de mesure (ce que le jury voit)</h3>
+  <ol style="font-size:9.5pt">
+    <li><b>Latence de bout en bout par image</b> = décodage JPEG 640 réduit + prétraitement + <code>Invoke()</code> + post-traitement, chronométrée avec <code>esp_timer_get_time()</code>. On rapporte aussi le temps <code>Invoke()</code> seul, pour la transparence. p50 et p95 sur ≥ 300 inférences (60 images × 5 passes). FPS = 1 / latence moyenne de bout en bout.</li>
+    <li><b>RAM :</b> <code>arena_used_bytes()</code>, <code>heap_caps_get_minimum_free_size()</code> et le rapport <code>idf.py size</code>. <b>Taille du modèle :</b> taille du .tflite en Ko.</li>
+    <li><b>Énergie, à double source :</b> un wattmètre USB inline (type UM25C/FNB58) entre le PC et la carte sert de référence officielle. Il est recoupé par un module <b>INA219</b> sur l'alimentation, lu par un second ESP32 ou par l'Arduino d'un membre de l'équipe. J/image = puissance moyenne (W) × temps total (s) ÷ nombre d'images ; FPS/W = FPS ÷ puissance moyenne. Mesurer aussi la puissance au repos et la soustraire dans une colonne séparée (puissance « nette d'inférence »).</li>
+    <li><b>Température :</b> sonde DS18B20 collée (ruban Kapton) sur le capot du module, journalisée chaque seconde pendant 15 min de boucle continue. Courbe FPS(t) superposée : l'ESP32 ne fait pas de throttling dynamique de fréquence, on le <b>montre</b> par une courbe de FPS plate (2 pts).</li>
+    <li><b>Quantification :</b> mAP50-95 FP32 vs INT8 évalué sur PC avec l'interpréteur TFLite sur le jeu de test complet (2 pts). Contrôle de concordance : sorties int8 de la carte vs PC sur 20 images, écart attendu ≤ 1–2 LSB (les noyaux ESP-NN peuvent arrondir différemment des noyaux de référence).</li>
+    <li><b>Complexité :</b> MAC et paramètres comptés sur le graphe exporté (et pas seulement pour le .pt).</li>
+  </ol>
+
+  <div class="callout">
+    <div class="tag">Pourquoi AquaGain ne coûte rien ici non plus</div>
+    <p style="margin:0">AquaGain = une moyenne globale, deux convolutions 1×1 sur un vecteur de 3 valeurs, une multiplication par canal et une convolution depthwise 3×3. À 128×128, cela fait ~150 k MAC face à plusieurs millions pour le backbone Pico : <b>bien en dessous de 2 % de la latence</b>, à mesurer et à citer. On présente donc un gain de mAP (P3) sans dégrader le FPS (P5) : c'est l'argument central du pitch, encore plus fort sur un MCU.</p>
+  </div>
+
+  <h3>Câblage de la carte 38 broches</h3>
+  <table>
+    <tr><th>Élément</th><th>Broches ESP32</th><th>Rôle</th></tr>
+    <tr><td>Alimentation + données</td><td>micro-USB (via le wattmètre USB)</td><td>Flash, console série 921 600 bauds, mesure officielle</td></tr>
+    <tr><td>INA219 (I²C)</td><td>SDA GPIO21, SCL GPIO22 (côté carte de mesure)</td><td>Recoupement tension/courant/puissance</td></tr>
+    <tr><td>DS18B20 (1-Wire)</td><td>GPIO4 + résistance de 4,7 kΩ vers 3V3</td><td>Température du module</td></tr>
+    <tr><td>LED « déchet détecté »</td><td>GPIO2 (LED intégrée) ou GPIO26 + 330 Ω</td><td>Retour visuel de la démo</td></tr>
+    <tr><td>Buzzer</td><td>GPIO25</td><td>Retour sonore de la démo</td></tr>
+  </table>
+  <p style="font-size:8.5pt;color:#5b6770">Éviter les broches de démarrage (GPIO0, 2 en sortie forte, 5, 12, 15) pour tout montage externe, et GPIO6–11 (reliées à la flash).</p>
+
+  <h3>Repli « tuiles » si le jury impose 640 au réseau ou si les objets sont trop petits</h3>
+  <p>On découpe l'image 640 en 4 tuiles 320×320, chacune décodée au 1/2 vers 160 (TJpgDec par région), et chacune passe dans le Pico, avec une fusion des boîtes en C. La latence est multipliée par environ 4, ce qui fait passer de niveau 1–2 à niveau 2–3. On ne le fait que si c'est imposé ou nettement payant en mAP. L'idée rejoint l'inférence par patchs de MCUNetV2 (citée en annexe).</p>
+</section>
+
+<!-- ============================ P6 ============================ -->
+<section>
+  <h2><span class="num">P6</span>Agent IA (facultatif) — orchestration n8n</h2>
+  <p class="sub">10 points — avec l'ESP32, l'agent ferme la boucle jusqu'au matériel réel</p>
+  <p>But : automatiser les variantes × seeds (Pro et Pico), calculer les métriques et produire automatiquement la courbe précision–latence–énergie. <b>Nouveauté :</b> pour le Pico, l'agent flashe la carte et lit lui-même la latence et la puissance réelles. La courbe de Pareto repose donc sur des <b>mesures matérielles réelles</b>, et non sur des FLOPs estimés.</p>
+  <div class="tcap">Squelette de workflow n8n</div>
+  <table>
+    <tr><th>#</th><th>Nœud</th><th>Rôle</th></tr>
+    <tr><td>1</td><td>Manual/Schedule Trigger</td><td>Démarre la campagne</td></tr>
+    <tr><td>2</td><td>Set</td><td>Grille JSON : variantes × seeds × {imgsz, largeur} pour le Pico</td></tr>
+    <tr><td>3</td><td>Split in Batches</td><td>Une expérience à la fois (la carte est une ressource unique : les étapes 6–7 sont sérialisées)</td></tr>
+    <tr><td>4</td><td>Execute Command</td><td><code>python train.py --model=$M --variant=$X --seed=$Y</code></td></tr>
+    <tr><td>5</td><td>Execute Command</td><td><code>python export_pico.py</code> → .tflite INT8 + mAP INT8 sur PC</td></tr>
+    <tr><td>6</td><td>Execute Command</td><td><code>idf.py -p /dev/ttyUSB0 flash</code> puis <code>python bench_serial.py</code> → lat p50/p95, arena, mJ/image (lecture INA219)</td></tr>
+    <tr><td>7</td><td>Append (CSV/SQLite)</td><td>Journalise chaque run (reproductibilité, P7)</td></tr>
+    <tr><td>8</td><td>Code</td><td>Front de Pareto mAP / latence ESP32 / énergie ESP32 (non-dominance)</td></tr>
+    <tr><td>9</td><td>Execute Command</td><td><code>python plot_pareto.py</code> → PNG</td></tr>
+    <tr><td>10</td><td>Notification</td><td>Message avec le PNG</td></tr>
+  </table>
+  <p>Une capture d'écran du canevas n8n sert de « schéma du workflow » exigé dans les livrables. <b>Version dégradée</b> si le temps manque : un script Python unique qui boucle sur la grille, flashe, mesure, journalise en CSV et trace le Pareto (perte probable de 2–3 pts sur les 10, mais mieux que 0).</p>
+</section>
+
+<!-- ============================ BONUS SIMULATION ============================ -->
+<section>
+  <h2><span class="num">bonus</span>Expérimentation par simulation</h2>
+  <p class="sub">+10 points — le bonus le plus rentable, avec le vrai microcontrôleur dans la boucle</p>
+  <div class="two">
+    <div class="box"><b class="t">Palier 1 — garanti, construit en premier (~2h)</b>
+      Rejeu de mission. Les images du jeu de test (ou une vidéo) sont rejouées comme si un AUV suivait une trajectoire en « tondeuse à gazon ». Le <b>même .tflite INT8</b> que P5 tourne d'abord sur PC (interpréteur TFLite), puis sur l'ESP32 réel via le mode DEMO. Chaque détection est horodatée et associée à une position (x, y, profondeur) simulée. Sortie : journal de mission CSV, vidéo annotée, carte de couverture et de détections.</div>
+    <div class="box"><b class="t">Palier 2 — visé : Stonefish + ESP32 dans la boucle (~4–6h)</b>
+      Stonefish (ROS2 natif, socle Docker MBARI-vehicles-sim-ros2 à forker). Un AUV minimal (URDF) avec caméra avant publie sur un topic ROS2. Un <b>nœud pont</b> encode chaque image en JPEG 640×640 et l'envoie en TCP au <b>vrai ESP32</b>. Les boîtes reviennent dans ROS2 et alimentent la machine à états SEARCH → DETECT → MARK. À 2–5 FPS, on règle la vitesse de l'AUV (ou on ralentit le temps simulé) pour rester réaliste. C'est le rythme d'un vrai AUV lent équipé de ce calculateur.</div>
+  </div>
+  <p><b>Pas de micro-ROS sur la carte :</b> sa pile, celle du Wi-Fi et l'arena TFLM ne tiendront pas ensemble dans 520 Ko. Un socket TCP simple, avec le pont côté PC, suffit et reste robuste.</p>
+  <p><b>Recommandation :</b> le palier 1 est construit en premier dans tous les cas. L'objectif affiché reste le palier 2, car la mission simulée est alors <b>calculée par le même microcontrôleur, avec le même fichier, que celui mesuré par le jury</b>. Ce n'est plus une approximation : c'est de la simulation avec le matériel dans la boucle (HIL), la pratique standard de validation en robotique embarquée. HoloOcean reste le repli si Stonefish bloque après J1 23h.</p>
+</section>
+
+<!-- ============================ ★★ WOW ============================ -->
+<section>
+  <h2><span class="num">★★</span>Le moment Wow — démonstration live en eau trouble</h2>
+  <p class="sub">Ce qui transforme un bon score en victoire mémorable au pitch</p>
+  <div class="callout">
+    <div class="tag">La mise en scène</div>
+    <p style="margin:0">Un bac transparent, de l'eau, quelques répliques de déchets (bouteille, sac plastique, bout de filet). La webcam du PC filme le bac ; chaque image part en Wi-Fi vers <b>deux ESP32 posés sur la table, visibles du jury</b> : n°1 = Pico de base, n°2 = AquaLens-Pico. L'écran affiche les deux flux côte à côte avec les boîtes renvoyées par chaque carte. Chaque carte allume sa LED et fait sonner son buzzer quand elle détecte un déchet. (1) Eau claire : les deux cartes s'allument. (2) On trouble progressivement l'eau (lait, argile, colorant) : <b>la carte de base s'éteint, celle d'AquaLens continue de sonner.</b> En direct, non préenregistré.</p>
+  </div>
+  <p>Le rendu est physique et immédiat. Le jury n'a pas besoin de lire une boîte englobante : il <i>entend</i> la différence. Et c'est la preuve expérimentale en direct du gain P3, obtenue sur un calculateur de quelques euros consommant de l'ordre du watt (chiffre exact = la mesure P5).</p>
+  <div class="callout">
+    <div class="tag">Second écran, en simultané</div>
+    <p style="margin:0">La mission Stonefish tourne en parallèle, et son détecteur est <b>l'ESP32 n°2 lui-même</b>, qui alterne entre les images du bac et celles de la simulation (ou un troisième ESP32 dédié si on en a un). Le jury voit le même microcontrôleur, au même instant, détecter dans l'eau réelle et piloter la mission simulée.</p>
+  </div>
+  <p>Enchaînement du pitch : contribution → preuve live (bac, deux cartes) → preuve live (mission HIL) → preuve quantitative (Pareto mesuré sur la carte) → mise en contexte opérationnelle (un module de détection à quelques euros et moins d'un watt pour des flottes de petits ROV).</p>
+  <p>Répéter le pitch complet au moins 3 fois avant 13h J2, dont une fois avec la démo réelle. Le Wi-Fi de l'événement peut être saturé : le PC crée son <b>propre point d'accès</b> (hotspot) pour les ESP32. Le firmware garde aussi un repli série USB, plus lent mais insensible au Wi-Fi.</p>
+</section>
+
+<!-- ============================ P7 ============================ -->
+<section>
+  <h2><span class="num">P7</span>Rapport &amp; pitch</h2>
+  <p class="sub">10 points — rédiger en continu, pas à la fin</p>
+  <div class="tcap">Squelette du rapport (10 pages max)</div>
+  <table>
+    <tr><th>Page(s)</th><th>Contenu</th></tr>
+    <tr><td>1</td><td>Résumé, objectif, chiffres-clés (gain mAP Pro et Pico, FPS/W sur ESP32)</td></tr>
+    <tr><td>2</td><td>Données : stats avant/après équilibrage, split test, prétraitement, chaîne <code>pico_preprocess()</code></td></tr>
+    <tr><td>3</td><td>Baseline : famille choisie, hyperparamètres, justification ; architecture à deux étages Pro/Pico</td></tr>
+    <tr><td>4–6</td><td>AquaLens : ScatterAug + AquaGain, état de l'art, ablation Pro (5 variantes) et Pico (A vs E), stats multi-seeds</td></tr>
+    <tr><td>7</td><td>Résultats jeu de test (mAP50-95, rappel) + généralisation BePLi</td></tr>
+    <tr><td>8</td><td>Embarqué : <b>ESP32-WROOM-32S (Xtensa LX6 240 MHz, 520 Ko SRAM, 4 Mo flash, sans PSRAM), TFLite INT8, TFLM</b> ; FPS, latence, RAM, énergie, température, perte INT8 ; réponse du jury sur le 640</td></tr>
+    <tr><td>9</td><td>Agent IA + Pareto mesuré sur la carte + schéma du workflow / simulation HIL</td></tr>
+    <tr><td>10</td><td>Limites (résolution interne, petits objets), pistes (ESP32-S3 + PSRAM, ESP-DL), reproductibilité</td></tr>
+  </table>
+  <p>Chaque membre rédige sa section au fil des résultats. Tenir <code>versions.txt</code> (dont la version d'ESP-IDF, le commit de esp-tflite-micro et la version d'Ultralytics) et <code>seeds.txt</code> à jour dès le premier entraînement : 4 points de reproductibilité gratuits.</p>
+</section>
+
+<!-- ============================ RISQUES ============================ -->
+<section>
+  <h2><span class="num">—</span>Risques &amp; échelle de repli</h2>
+  <p class="sub">Que couper, dans quel ordre, si le temps manque</p>
+  <div class="flow">
+    <span class="s">Protéger P1·P2·P4·P5·P7</span><span class="a">→</span><span class="s">Protéger P3 (AquaLens-Pro)</span><span class="a">→</span><span class="s">Ablation Pico A vs E</span><span class="a">→</span><span class="s">Simulation palier 1</span><span class="a">→</span><span class="s">Agent n8n complet</span><span class="a">→</span><span class="s">Bonus multi-archi</span><span class="a">→</span><span class="s">Simulation palier 2 (HIL)</span>
+  </div>
+  <div class="tcap">Risques identifiés</div>
+  <table>
+    <tr><th>Risque</th><th>Impact</th><th>Mitigation</th></tr>
+    <tr><td>Le jury refuse la réduction 640 → interne dans le pipeline</td><td>Litige sur la conformité P5</td><td>Question posée à J1 13h, réponse écrite ; argument physique chiffré (1,23 Mo &gt; 520 Ko) ; repli par tuiles</td></tr>
+    <tr><td>Opérateur non supporté par TFLM (TOPK, attention, GATHER…)</td><td>Le modèle ne tourne pas : P5 ≈ 0</td><td><code>inspect_ops.py</code> dès le premier export (J1 16h) ; graphe coupé avant le post-traitement ; C2PSA retiré du yaml si besoin</td></tr>
+    <tr><td>Arena trop grande / mémoire insuffisante avec le Wi-Fi actif</td><td>Plantage au démarrage ou en démo</td><td>Arena statique ≤ 100 Ko visée ; Wi-Fi coupé en mode BENCH ; réduire largeur ou résolution ; tester le mode DEMO dès J1 soir</td></tr>
+    <tr><td>Objets trop petits à 128 px</td><td>mAP du Pico faible</td><td>Décision basée sur l'EDA (J1 14h) ; 160 px ou tuiles ; ScatterAug + copy-paste d'instances rares</td></tr>
+    <tr><td>Écart entre le prétraitement d'entraînement et celui de la carte</td><td>Chute de mAP inexpliquée sur la carte</td><td>Une seule fonction <code>pico_preprocess()</code> ; test de concordance carte/PC sur 20 images</td></tr>
+    <tr><td>Perte INT8 d'AquaGain</td><td>Gain P3 perdu sur la carte</td><td>Calibration trouble + claire ; QAT courte si l'écart dépasse ~1 pt</td></tr>
+    <tr><td>Brownout (chute de tension) lors des pics Wi-Fi, câble USB de charge seule, pilote CH340/CP210x</td><td>Redémarrages, carte invisible</td><td>Câbles de données testés à J1 13h ; port USB alimenté ; condensateur de 470 µF sur 5V si besoin ; ESP32 de rechange</td></tr>
+    <tr><td>Session Colab/Kaggle coupée la nuit</td><td>Perte de runs d'ablation</td><td>Checkpoint toutes les ~10 epochs, <code>--resume</code></td></tr>
+    <tr><td>Wi-Fi de l'événement saturé pendant le pitch</td><td>Démo figée</td><td>Hotspot dédié du PC ; repli série USB ; vidéo de secours enregistrée la veille</td></tr>
+  </table>
+
+  <div class="tcap">Matériel à apporter <span class="new">NOUVEAU</span></div>
+  <table>
+    <tr><th>Qté</th><th>Élément</th><th>Usage</th></tr>
+    <tr><td>3</td><td>ESP32-WROOM-32S DevKit 38 broches (identiques)</td><td>n°1 base, n°2 AquaLens, n°3 rechange / simulation</td></tr>
+    <tr><td>3+</td><td>Câbles micro-USB <b>de données</b> testés</td><td>Flash, alimentation, série</td></tr>
+    <tr><td>1</td><td>Wattmètre USB avec journalisation (UM25C / FNB58)</td><td>Mesure officielle de l'énergie</td></tr>
+    <tr><td>1</td><td>Module INA219 + fils Dupont + platine d'essai</td><td>Recoupement de la puissance</td></tr>
+    <tr><td>1–2</td><td>Sonde DS18B20 + résistance de 4,7 kΩ + ruban Kapton</td><td>Température</td></tr>
+    <tr><td>2</td><td>Buzzers + LED + résistances de 330 Ω</td><td>Démo</td></tr>
+    <tr><td>1</td><td>Bac transparent, répliques de déchets, lait/argile/colorant, webcam USB</td><td>Démo eau trouble</td></tr>
+  </table>
+</section>
+
+<!-- ============================ ANNEXE ============================ -->
+<section>
+  <h2><span class="num">—</span>Annexe technique</h2>
+  <p class="sub">Références citables pour l'argument « état de l'art » (originalité, 5 pts)</p>
+  <ul style="font-size:9.5pt">
+    <li><b>Correction couleur classique :</b> Gray-World / Shades-of-Gray, CLAHE, UDCP, Sea-thru.</li>
+    <li><b>Amélioration apprise (trop lourde pour l'embarqué, et a fortiori pour un MCU) :</b> FUnIE-GAN (~7,0 M paramètres), UWCNN, Ucolor, PUIE-Net (~1,9 M), Semi-UIR. Toutes reposent sur une perte de reconstruction avec des paires d'images.</li>
+    <li><b>Correction légère orientée tâche (la plus proche d'AquaGain) :</b> USLN, PIC-UIE.</li>
+    <li><b>Génération physique synthétique :</b> PHISWID, π-SUB (Jaffe–McGlamery), base de ScatterAug.</li>
+    <li><b>Détection sous-marine avec attention :</b> AIN-YOLO, MAW-YOLOv11, YOLOv8-UOD. Elles modifient le backbone plutôt que l'entrée, et aucune ne vise un microcontrôleur.</li>
+    <li><b>TinyML / détection sur MCU <span class="new">NOUVEAU</span> :</b> TensorFlow Lite Micro (David et al., MLSys 2021) ; ESP-NN (noyaux optimisés d'Espressif, très optimisés sur ESP32-S3, gain plus modeste sur l'ESP32 classique) ; MCUNet / MCUNetV2 (Lin et al., NeurIPS 2020/2021 : conception conjointe réseau/moteur, inférence par patchs pour réduire la mémoire de pointe) ; FOMO d'Edge Impulse (détection par centroïdes sur MCU, alternative sans boîtes, non retenue car P4/P5 exigent des boîtes COCO). ESP-DL v3 vise surtout l'ESP32-S3/P4 : pour l'ESP32 classique, esp-tflite-micro est le chemin le plus sûr.</li>
+    <li><b>Repères de gain mAP publiés :</b> +0,8 à +5,6 pts de mAP50-95 par rapport à une baseline YOLO sur RUOD/Brackish/UTDAC2020. Un gain de 2 à 5 pts pour AquaLens est un objectif réaliste.</li>
+    <li><b>Simulateurs :</b> Stonefish (retenu), HoloOcean (repli), UUV Simulator/DAVE.</li>
+  </ul>
+
+  <div class="tcap">Tableau de référence des 8 familles — à re-mesurer avant de citer comme résultats</div>
+  <table>
+    <tr><th>#</th><th>Famille</th><th>Plus petite</th><th>Params / GFLOPs</th><th>mAP COCO</th><th>Licence</th><th>Déployable sur ESP32 ?</th></tr>
+    <tr><td>1</td><td>YOLO11</td><td>n</td><td>2,6 M / 6,5</td><td>39,5</td><td>AGPL-3.0</td><td>Oui en échelle réduite (TFLite INT8)</td></tr>
+    <tr class="active"><td>2</td><td>YOLO26 (retenu)</td><td>n</td><td>classe comparable</td><td>40,9</td><td>AGPL-3.0</td><td>Oui en échelle réduite ; NMS-free et sans DFL = post-traitement trivial en C</td></tr>
+    <tr><td>3</td><td>YOLOv12</td><td>n</td><td>2,6 M / 6,5</td><td>40,6</td><td>AGPL-3.0</td><td>Douteux : l'Area Attention multiplie les opérateurs à vérifier dans TFLM</td></tr>
+    <tr><td>4</td><td>YOLOv13</td><td>n</td><td>classe similaire</td><td>~43,6 (auto-rapporté)</td><td>communautaire</td><td>Non vérifié</td></tr>
+    <tr><td>5</td><td>RT-DETRv2</td><td>r18vd</td><td>20,2 M / 60</td><td>48,1</td><td>Apache-2.0</td><td>Non (≈ 20 Mo en INT8 &gt; 4 Mo de flash)</td></tr>
+    <tr><td>6</td><td>D-FINE (bonus)</td><td>S</td><td>10,2 M / 25,2</td><td>48,5</td><td>Apache-2.0</td><td>Non (≈ 10 Mo en INT8) : validation GPU seulement</td></tr>
+    <tr><td>7</td><td>DEIM (recette)</td><td>sur RT-DETR/D-FINE</td><td>hérite</td><td>jusqu'à +5 pts</td><td>Apache-2.0</td><td>Hérite (non)</td></tr>
+    <tr><td>8</td><td>RF-DETR</td><td>Nano</td><td>30,5 M</td><td>48,4</td><td>Apache-2.0</td><td>Non</td></tr>
+  </table>
+
+  <div class="callout">
+    <div class="tag">Note sur la base de données</div>
+    <p style="margin:0">La page Roboflow Universe bloque le scraping anonyme (403) : on relève les chiffres exacts de classes et d'images en direct depuis le compte Roboflow de l'équipe à 13h00. BePLi Dataset v2 : litière plastique de plage, 3 722 images, 118 572 annotations, 13 classes, MS-COCO, licence CC BY-NC-SA 4.0, DOI SEANOE 10.17882/96963. La licence non commerciale et l'écart de domaine sont à déclarer.</p>
+  </div>
+
+  <div class="callout ok">
+    <div class="tag">Décisions matérielles et humaines de cette édition</div>
+    <p style="margin:0">Carte confirmée : <b>ESP32-WROOM-32S, carte de développement 38 broches</b>, catégorie Microcontrôleur. Jetson Orin Nano abandonné. Les lignes « GPU embarqué » et « Monocarte » restent en référence. Équipe confirmée : 3 membres sur 3 pistes parallèles, et la piste B est désormais entièrement dédiée à l'ESP32 (Pico + firmware + mesures).</p>
+  </div>
+
+  <div class="foot">AquaLens — plan de bataille GREENATHON 1.0 · SmallTrash-Net · révision 2 : carte ESP32-WROOM-32S (38 broches) et équipe (3 membres) confirmées — document prêt à exécuter.</div>
+</section>
+
+</body>
+</html>
