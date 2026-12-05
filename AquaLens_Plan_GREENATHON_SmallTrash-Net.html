@@ -12,7 +12,8 @@
   h1 { font-size: 30pt; margin: 18px 0 6px; letter-spacing: -0.5px; }
   h2 { font-size: 17pt; margin: 0 0 2px; }
   h2 .num { color: var(--accent); font-size: 12pt; margin-right: 10px; }
-  h3 { font-size: 11pt; margin: 18px 0 6px; }
+  h3 { font-size: 11pt; margin: 18px 0 6px; break-after: avoid; page-break-after: avoid; }
+  pre { break-before: auto; }
   .sub { color: var(--mute); font-size: 9.5pt; margin: 0 0 14px; font-family: "Noto Sans", sans-serif; }
   .lead { font-style: italic; color: #3c474e; font-size: 11.5pt; max-width: 75%; }
   section { page-break-before: always; }
@@ -59,9 +60,10 @@
 <!-- ============================ COUVERTURE ============================ -->
 <section class="first">
   <span class="chip">GREENATHON 1.0 · ENSIT Tunis</span><span class="chip">Challenge SmallTrash-Net · Underwater</span><span class="chip">5–6 décembre 2026</span>
-  <span class="chip" style="border-color:#e7b48f;color:#b4531a">Révision 2 · carte ESP32</span>
+  <span class="chip" style="border-color:#e7b48f;color:#b4531a">Révision 3 · ESP32 + plateforme</span>
   <h1>AquaLens</h1>
-  <p class="lead">Plan de bataille complet pour gagner le challenge de détection de déchets sous-marins — stratégie de score, contribution scientifique, déploiement sur microcontrôleur ESP32, agent IA et simulation de mission.</p>
+  <p class="lead">Plateforme de benchmarking et de supervision pour la détection de déchets sous-marins par ROV, et plan de bataille pour gagner le challenge : stratégie de score, contribution scientifique, déploiement sur microcontrôleur ESP32, simulation BlueROV2, vidéos réelles, tableau de bord et agent IA.</p>
+  <p style="font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:9pt;color:#0f7b6c;margin:4px 0 0">Une plateforme, plusieurs architectures, deux environnements d'évaluation, un microcontrôleur réel, un tableau de bord.</p>
 
   <div class="kpis">
     <div class="kpi"><div class="lab">Cible score</div><div class="val g">≈ 95 – 110 / 115</div></div>
@@ -71,7 +73,17 @@
     <div class="kpi"><div class="lab">Carte embarquée</div><div class="val g">ESP32-WROOM-32S (38 broches) — catégorie microcontrôleur</div></div>
     <div class="kpi"><div class="lab">Modèle embarqué</div><div class="val">AquaLens-Pico (YOLO26 réduit, TFLite Micro INT8)</div></div>
     <div class="kpi"><div class="lab">Équipe</div><div class="val">3 membres, 3 pistes parallèles</div></div>
-    <div class="kpi"><div class="lab">Bonus simulation</div><div class="val">Stonefish + ESP32 réel dans la boucle (HIL)</div></div>
+    <div class="kpi"><div class="lab">Bonus simulation</div><div class="val">Gazebo Harmonic + PX4 SITL + BlueROV2 Heavy, ESP32 réel dans la boucle (HIL)</div></div>
+  </div>
+
+  <div class="callout ok">
+    <div class="tag">Révision 3 — fusion avec la vision « plateforme »</div>
+    <ul>
+      <li><b>Cadrage :</b> on ne présente plus « un modèle » mais une <b>plateforme</b>. Chaque modèle passe par une interface commune, est évalué dans deux environnements (simulation + vidéos réelles) et est suivi dans un tableau de bord. Le plan de score de la révision 2 reste le moteur en dessous.</li>
+      <li><b>Simulation :</b> Stonefish est remplacé par l'environnement <b>déjà fonctionnel</b> de l'équipe : Gazebo Harmonic + PX4 SITL + BlueROV2 Heavy (8 propulseurs, télémétrie MAVLink, fond Portuguese Ledge, brouillard et éclairage sous-marins).</li>
+      <li><b>Nouveaux blocs :</b> le benchmark sur vidéos ROV réelles et un tableau de bord temps réel (flux caméra, détections, télémétrie, comparaison des modèles, lancement des campagnes).</li>
+      <li><b>Adaptation au matériel :</b> le seul calculateur embarqué est l'ESP32. Les modèles GPU sont comparés sur PC et étiquetés comme tels ; seul AquaLens-Pico est « déployé ». Pas de TensorRT ni de NCNN dans ce plan.</li>
+    </ul>
   </div>
 
   <div class="callout warn">
@@ -81,14 +93,14 @@
       <li><b>Chaîne d'export :</b> ONNX → TensorRT <s>FP16/INT8</s> remplacée par <b>ONNX → TFLite INT8 complet → TensorFlow Lite Micro (esp-tflite-micro + ESP-NN)</b>, ESP-IDF.</li>
       <li><b>Deux modèles au lieu d'un :</b> <b>AquaLens-Pro</b> (YOLO26n, 640 px, GPU) porte P3/P4 ; <b>AquaLens-Pico</b> (YOLO26 à échelle réduite, ~128 px en interne) porte P5. AquaLens est appliqué et ablaté sur les deux.</li>
       <li><b>Mesures :</b> tegrastats/jtop → <b>wattmètre USB + INA219</b> ; température → <b>capteur externe DS18B20</b> (l'ESP32 classique n'a pas de capteur interne fiable).</li>
-      <li><b>Simulation et démo :</b> le moteur TensorRT gelé devient un <b>fichier .tflite INT8 gelé</b> ; la mission Stonefish envoie ses images au <b>vrai ESP32</b> par Wi-Fi (simulation avec le matériel réel dans la boucle).</li>
+      <li><b>Simulation et démo :</b> le moteur TensorRT gelé devient un <b>fichier .tflite INT8 gelé</b> ; la mission simulée envoie ses images au <b>vrai ESP32</b> par Wi-Fi (simulation avec le matériel réel dans la boucle).</li>
       <li><b>Famille DETR :</b> uniquement pour le bonus de comparaison en validation (D-FINE-S = 10,2 M paramètres ≈ 10 Mo en INT8, plus que les 4 Mo de flash : physiquement non déployable).</li>
     </ul>
   </div>
 
   <div class="callout">
     <div class="tag">Décisions verrouillées pour cette édition</div>
-    <p style="margin:0"><b>Carte : ESP32-WROOM-32S, carte de développement 38 broches</b> (Xtensa LX6 double cœur 240 MHz, 520 Ko de SRAM, 4 Mo de flash, <b>sans PSRAM</b>, Wi-Fi intégré, pas d'interface caméra exploitée). Catégorie « Microcontrôleur » du barème. <b>Modèle phare P3/P4 :</b> YOLO26n + AquaLens (NMS-free, sans DFL). <b>Modèle embarqué P5 :</b> AquaLens-Pico, même famille (YOLO26) réduite en largeur et en résolution interne, quantifié en INT8 complet ; l'absence de NMS et de DFL dans YOLO26 est encore plus précieuse sur MCU (post-traitement = un simple seuillage en C). <b>Famille DETR de comparaison :</b> D-FINE-S avec la recette DEIM, validation seulement. <b>Bonus simulation :</b> Palier 2 via Stonefish, avec l'ESP32 physique comme détecteur de la mission.</p>
+    <p style="margin:0"><b>Carte : ESP32-WROOM-32S, carte de développement 38 broches</b> (Xtensa LX6 double cœur 240 MHz, 520 Ko de SRAM, 4 Mo de flash, <b>sans PSRAM</b>, Wi-Fi intégré, pas d'interface caméra exploitée). Catégorie « Microcontrôleur » du barème. <b>Modèle phare P3/P4 :</b> YOLO26n + AquaLens (NMS-free, sans DFL). <b>Modèle embarqué P5 :</b> AquaLens-Pico, même famille (YOLO26) réduite en largeur et en résolution interne, quantifié en INT8 complet ; l'absence de NMS et de DFL dans YOLO26 est encore plus précieuse sur MCU (post-traitement = un simple seuillage en C). <b>Famille DETR de comparaison :</b> D-FINE-S avec la recette DEIM, validation seulement. <b>Bonus simulation :</b> Palier 2 via Gazebo Harmonic + PX4 SITL + BlueROV2 Heavy (déjà opérationnel dans l'équipe), avec l'ESP32 physique comme détecteur de la mission et des consignes renvoyées au ROV en MAVLink. <b>Supervision :</b> un tableau de bord léger (FastAPI + WebSockets) relie la simulation, les vidéos réelles, l'ESP32 et les résultats.</p>
   </div>
 </section>
 
@@ -154,6 +166,75 @@
   <p>Le facteur « wow » ne vient pas d'un slide. Il vient d'une <b>démonstration live falsifiable</b> (section ★★) : <b>deux ESP32 à quelques euros</b>, l'un avec le Pico de base, l'autre avec AquaLens-Pico, regardent le même bac d'eau que l'on trouble en direct.</p>
 </section>
 
+<!-- ============================ PLATEFORME ============================ -->
+<section>
+  <h2><span class="num">00b</span>La plateforme AquaLens <span class="new">RÉV. 3</span></h2>
+  <p class="sub">Une plateforme, plusieurs architectures, deux environnements d'évaluation, un tableau de bord, adaptée à notre seul matériel : l'ESP32</p>
+
+  <p>On ne présente pas un modèle isolé mais un <b>environnement unifié</b>. Plusieurs architectures s'y branchent, sont évaluées dans les mêmes conditions sur données réelles et simulées, puis comparées sur le compromis qui compte pour un robot sous-marin : précision, robustesse, vitesse, énergie. La plateforme est le récit du pitch. <b>Les points du barème restent gagnés par les sections P1–P7</b> de ce document, et chaque brique de la plateforme est rattachée ci-dessous aux points qu'elle sert.</p>
+
+  <div class="tcap">Les quatre couches et ce qu'elles rapportent</div>
+  <table>
+    <tr><th>Couche</th><th>Contenu</th><th>Matériel</th><th>Points servis</th></tr>
+    <tr><td><b>A. Moteur de benchmarking</b></td><td>Interface commune <code>Detector</code>, entraînement, évaluation, ablations, export ; familles par paliers (voir P2–P3)</td><td>GPU d'entraînement (PC/Colab/Kaggle) + ESP32</td><td>P1–P5, bonus multi-archi (+5)</td></tr>
+    <tr><td><b>B. Simulation sous-marine</b></td><td>Gazebo Harmonic + PX4 SITL + BlueROV2 Heavy (déjà opérationnel), caméra RGB avant, débris, balayage de turbidité</td><td>PC (simulation) + ESP32 dans la boucle</td><td>Bonus simulation (+10), robustesse P3</td></tr>
+    <tr><td><b>C. Benchmark vidéos réelles</b></td><td>Vidéos ROV publiques → extraction de trames → mêmes détecteurs → métriques ; jamais mélangé avec la simulation</td><td>PC + ESP32 (rejeu)</td><td>Généralisation P3 (originalité), rapport P7</td></tr>
+    <tr><td><b>D. Tableau de bord temps réel</b></td><td>Flux caméra, boîtes, télémétrie MAVLink, latence/FPS, comparaison des runs, lancement des campagnes de l'agent</td><td>PC (navigateur)</td><td>Pitch et démo (P7), vitrine de P6</td></tr>
+  </table>
+
+  <div class="callout warn">
+    <div class="tag">Adaptation au matériel disponible</div>
+    <ul style="margin:0">
+      <li><b>Un seul calculateur embarqué : l'ESP32-WROOM-32S.</b> Toutes les mesures « embarquées » (FPS, latence, RAM, énergie, température, perte INT8) portent sur AquaLens-Pico sur ESP32. Les modèles GPU (YOLO11, YOLO26n, D-FINE…) affichent une latence <i>PC</i>, étiquetée comme telle sur le tableau de bord et dans le rapport, et jamais présentée comme une mesure embarquée.</li>
+      <li><b>Pas de TensorRT ni de NCNN :</b> formats d'export retenus = <code>.pt</code> + <code>.onnx</code> (livrables exigés) pour tous, <code>.tflite</code> INT8 pour le Pico.</li>
+      <li><b>« Changer de modèle » sur l'ESP32</b> sans reflasher : le firmware embarque <b>Pico-A et Pico-E</b> dans la flash (deux fois ~300 Ko sur 4 Mo). Une commande TCP du tableau de bord réinitialise l'interpréteur sur l'autre modèle, en moins d'une seconde, avec la même arena.</li>
+      <li><b>Débit de l'ESP32 : 2 à 5 images/s.</b> La simulation et les vidéos sont donc consommées à ce rythme (ROV lent, ou temps simulé ralenti). Le flux vidéo du tableau de bord reste fluide : les boîtes arrivent simplement à 2–5 Hz.</li>
+    </ul>
+  </div>
+
+  <h3>Flux de données</h3>
+<pre>                       SOURCES D'IMAGES
+          +-------------------+-------------------+-----------------+
+          |                   |                   |                 |
+   GAZEBO + PX4 SITL     VIDÉOS ROV RÉELLES   JEU DE TEST       WEBCAM (bac d'eau
+   BlueROV2 Heavy        extraction trames    officiel          trouble, démo)
+   caméra RGB avant           |                   |                 |
+          +-------------------+---------+---------+-----------------+
+                                        |
+                          trames 640×640 (JPEG)
+                                        |
+                      SERVICE D'INFÉRENCE (FastAPI)  ← choix du modèle (tableau de bord)
+             +--------------------+-----+--------------+---------------------+
+             |                    |                    |                     |
+     UltralyticsDetector   DFineDetector       TFLiteDetector        ESP32Detector
+     YOLO11s / YOLO26n     D-FINE-S+DEIM       Pico INT8 sur PC      Pico INT8 sur la carte
+     (+AquaLens) — GPU     GPU (bonus)         (référence bit-près)  (TCP/Wi-Fi) — EMBARQUÉ
+             +--------------------+-----+--------------+---------------------+
+                                        |
+                     détections + latence + métadonnées (backend, params, MAC)
+                                        |
+                 STOCKAGE DES RÉSULTATS (SQLite : runs, trames, métriques)
+                       |                                     |
+              TABLEAU DE BORD (WebSockets)         AGENT n8n (P6) : campagnes,
+              + télémétrie MAVLink du ROV          métriques, Pareto automatique</pre>
+
+  <h3>L'interface commune (le contrat qui rend la comparaison honnête)</h3>
+<pre>@dataclass
+class Det:  box_xyxy: tuple[float, float, float, float]  # coordonnées 640×640
+            score: float
+            cls: int
+
+class Detector(Protocol):
+    name: str            # "yolo26n_aqualens", "pico_E_esp32", ...
+    backend: str         # "gpu" | "pc_tflite" | "esp32"  -> affiché partout, jamais confondu
+    params: int; macs: int
+    def predict(self, jpeg_640: bytes) -> tuple[list[Det], float]:  # (détections, latence ms)
+        ...
+
+# Même entrée (JPEG 640×640), même sortie (COCO), même évaluateur (pycocotools) pour tous.
+# Ajouter une famille = écrire une classe de ~40 lignes, rien d'autre ne change.</pre>
+</section>
+
 <!-- ============================ 01 CARTE DU SCORE ============================ -->
 <section>
   <h2><span class="num">01</span>Carte du score</h2>
@@ -169,7 +250,9 @@
     <tr><td>P6 Agent IA</td><td>10</td><td>Moyen</td><td>n8n : runs d'ablation + <b>flash et mesure automatiques sur l'ESP32</b> → Pareto avec des mesures matérielles réelles</td></tr>
     <tr><td>P7 Rapport/pitch</td><td>10</td><td>Faible</td><td>Rapport rédigé en continu, pitch chronométré 5×</td></tr>
     <tr><td>Bonus multi-archi</td><td>+5</td><td>Faible</td><td>YOLO11, YOLO26, D-FINE-S+DEIM comparés en validation sur GPU</td></tr>
-    <tr><td>Bonus simulation</td><td>+10</td><td>Moyen</td><td>Rejeu de mission (palier 1), puis Stonefish avec l'ESP32 dans la boucle (palier 2)</td></tr>
+    <tr><td>Bonus simulation</td><td>+10</td><td>Faible → moyen</td><td>Rejeu de mission (palier 1), puis Gazebo + PX4 + BlueROV2 (déjà opérationnel) avec l'ESP32 dans la boucle (palier 2)</td></tr>
+    <tr><td>Vidéos réelles</td><td>(P3/P7)</td><td>Faible</td><td>Robustesse hors base ; mini-annotation de ~100 trames si le temps le permet</td></tr>
+    <tr><td>Tableau de bord</td><td>(0 direct)</td><td>Moyen (temps)</td><td>Vitrine du pitch (P7, 3 pts de démo) ; construit <b>après</b> la sécurisation du bonus simulation et de P6</td></tr>
   </table>
 
   <div class="tcap">Projection P5 réaliste sur ESP32 (à confirmer par les mesures J1)</div>
@@ -202,12 +285,13 @@
     <tr><th>Membre</th><th>Piste</th><th>Possède</th><th>Livre à</th></tr>
     <tr><td>A — ML/Data</td><td>Données + modèles GPU</td><td>P1 (équilibrage, split figé, <code>pico_preprocess()</code> partagé), P2 baseline, P3 AquaLens-Pro (variantes A–E, seeds), run DETR bonus, soumissions P4</td><td>Split + fonction de prétraitement → B ; lignes de résultats → tracker de C</td></tr>
     <tr><td>B — Embarqué ESP32</td><td>Pico + firmware + énergie</td><td>Entraînement et dimensionnement d'AquaLens-Pico, export INT8, firmware ESP-IDF/TFLM, banc de mesure, câblage capteurs, créneau jury J2</td><td>Un seul <code>.tflite</code> INT8 gelé + firmware gelé → C (même artefact pour la démo et la simulation)</td></tr>
-    <tr><td>C — Systèmes/Récit</td><td>Agent + simulation + pitch</td><td>N-LOOP (orchestrateur + n8n, y compris l'étape flash et mesure), Pareto auto, mission Stonefish avec ESP32 dans la boucle, rapport, pitch</td><td>Dossier final et démo</td></tr>
+    <tr><td>C — Systèmes/Récit</td><td>Simulation + plateforme + pitch</td><td>Gazebo/PX4/BlueROV2 (caméra, débris, scénarios de turbidité, pont vers l'ESP32, consignes MAVLink), service d'inférence + tableau de bord, N-LOOP/n8n, rapport, pitch</td><td>Dossier final et démo</td></tr>
   </table>
+  <p style="font-size:9pt">C porte la charge la plus large. Deux soupapes : (1) A prend en charge le benchmark vidéos réelles (simple script qui réutilise <code>Detector</code>) et l'écriture des sections données/P3 du rapport ; (2) le tableau de bord est la première chose coupée ou réduite si J2 07h arrive sans le palier 2 de la simulation.</p>
 
   <div class="tl">
     <div class="item"><div class="when">J1 — 13h00</div><div class="what">Lancement</div>
-      <p>Base Roboflow téléchargée, dépôt Git + structure projet, EDA immédiate (A). <b>B :</b> installe ESP-IDF v5.x + <code>esp-tflite-micro</code>, flashe l'exemple <code>person_detection</code> (valide toute la chaîne et donne une <b>latence étalon</b> de la carte), vérifie l'absence de PSRAM dans le journal de démarrage, teste le câble USB (câble de données, pas de charge seule) et le pilote CP210x/CH340. B pose la <b>question 640×640 au jury</b>. C démarre l'environnement Docker Stonefish/ROS2.</p></div>
+      <p>Base Roboflow téléchargée, dépôt Git + structure projet, EDA immédiate (A). <b>B :</b> installe ESP-IDF v5.x + <code>esp-tflite-micro</code>, flashe l'exemple <code>person_detection</code> (valide toute la chaîne et donne une <b>latence étalon</b> de la carte), vérifie l'absence de PSRAM dans le journal de démarrage, teste le câble USB (câble de données, pas de charge seule) et le pilote CP210x/CH340. B pose la <b>question 640×640 au jury</b>. C relance l'environnement Gazebo Harmonic + PX4 SITL + BlueROV2 Heavy existant et ajoute la caméra RGB avant (topic Gazebo Transport → <code>gz.transport</code> en Python).</p></div>
     <div class="item"><div class="when">J1 — 14h00</div><div class="what">P1 bouclé</div>
       <p>Classes comptées, rééquilibrage choisi, split train/val/test figé avec manifeste SHA-256 (A). Statistique clé pour B : <b>taille médiane des boîtes après réduction 640→128</b>. Elle tranche la résolution interne du Pico (96, 128 ou 160). <code>pico_preprocess()</code> est livrée à B.</p></div>
     <div class="item"><div class="when">J1 — 14h–16h</div><div class="what">P2 baseline (A) ∥ premier Pico (B)</div>
@@ -215,13 +299,15 @@
     <div class="item"><div class="when">J1 — 17h00</div><div class="what">Jalon critique : le Pico tourne sur l'ESP32 ∥ soumission P4 n°1</div>
       <p>B : premier modèle sur la carte, latence et RAM mesurées. <b>P5 est dérisqué à J1 17h, pas à J2.</b> A : premières prédictions test déposées, un score non nul est acquis tôt.</p></div>
     <div class="item"><div class="when">J1 — 17h–23h</div><div class="what">Cœur de P3 ∥ grille de dimensionnement du Pico</div>
-      <p>A : ScatterAug puis AquaGain devant YOLO26n, ablation multi-seeds. B : pipeline firmware complet (JPEG 640 → décodage 1/4 → tenseur int8 → TFLM → seuillage), mode banc qui lit les JPEG en LittleFS, protocole de sortie série. C lance la <b>grille de dimensionnement</b> du Pico (entrée {96, 128, 160} × largeur {0,0625 ; 0,125}) via N-LOOP, avec flash et mesure de latence réelle sur la carte pour chaque point.</p></div>
+      <p>A : ScatterAug puis AquaGain devant YOLO26n, ablation multi-seeds. B : pipeline firmware complet (JPEG 640 → décodage 1/4 → tenseur int8 → TFLM → seuillage), mode banc qui lit les JPEG en LittleFS, protocole de sortie série. C pose l'interface <code>Detector</code> et le service d'inférence (FastAPI + SQLite). Il lance la <b>grille de dimensionnement</b> du Pico (entrée {96, 128, 160} × largeur {0,0625 ; 0,125}) via N-LOOP, avec flash et mesure de latence réelle sur la carte pour chaque point, puis place les débris dans le monde Gazebo.</p></div>
     <div class="item"><div class="when">J1 — 23h–01h</div><div class="what">Gel des choix</div>
-      <p>A gèle AquaLens-Pro (YOLO26n+E) et lance D-FINE-S+DEIM en tâche de fond (bonus). B choisit le point de la grille (premier critère : p95 &lt; 300 ms, puis mAP max) et lance Pico-A et Pico-E × 3 seeds. C bâtit le rejeu léger ROS2 (palier 1), d'abord avec l'interpréteur TFLite sur PC.</p></div>
+      <p>A gèle AquaLens-Pro (YOLO26n+E) et lance D-FINE-S+DEIM en tâche de fond (bonus). B choisit le point de la grille (premier critère : p95 &lt; 300 ms, puis mAP max) et lance Pico-A et Pico-E × 3 seeds. C bâtit le rejeu de mission (palier 1), d'abord avec l'interpréteur TFLite sur PC, et lance le premier passage du BlueROV2 en trajectoire « tondeuse » dans Gazebo. A extrait les trames des vidéos réelles et lance le benchmark vidéos en tâche de fond.</p></div>
     <div class="item"><div class="when">J1 nuit — rotation</div><div class="what">Sommeil par roulement</div>
       <p>Rotation de 2h par personne entre 00h et 06h. Les jobs d'ablation et du Pico tournent ; aucune piste ne reste plus de quelques minutes sans surveillance.</p></div>
-    <div class="item"><div class="when">J2 — 02h–07h</div><div class="what">DETR bonus + Stonefish câblé</div>
-      <p>D-FINE-S+DEIM termine (A). C branche la caméra Stonefish → pont ROS2 → JPEG en Wi-Fi → ESP32 → détections renvoyées, d'abord avec un Pico provisoire.</p></div>
+    <div class="item"><div class="when">J2 — 02h–07h</div><div class="what">DETR bonus + Gazebo câblé à l'ESP32</div>
+      <p>D-FINE-S+DEIM termine (A). C branche la caméra Gazebo → pont Python → JPEG en Wi-Fi → ESP32 → détections → machine à états → consignes MAVLink au BlueROV2 via PX4, d'abord avec un Pico provisoire. Le balayage de turbidité (brouillard Gazebo) tourne en automatique.</p></div>
+    <div class="item"><div class="when">J2 — 07h–09h (C)</div><div class="what">Tableau de bord minimal</div>
+      <p>Une page : flux caméra + boîtes, télémétrie MAVLink, latence/FPS, modèle actif, bouton de bascule Pico-A/Pico-E, Pareto et résultats des runs lus dans SQLite. Si le palier 2 n'est pas bouclé à 07h, cette étape est réduite à l'affichage du flux + boîtes.</p></div>
     <div class="item"><div class="when">J2 — 07h00</div><div class="what">Gel final — point de synchro B→C</div>
       <p>AquaLens-Pico INT8 final gelé. Perte de mAP après quantification mesurée, concordance des sorties carte/PC vérifiée sur 20 images. ESP32 n°1 = Pico de base, ESP32 n°2 = AquaLens-Pico. Le même <code>.tflite</code> et le même firmware partent chez C pour la simulation : plus jamais deux modèles différents entre la démo et le banc de mesure.</p></div>
     <div class="item"><div class="when">J2 — 08h30</div><div class="what">Répétition du créneau de mesure</div>
@@ -231,7 +317,7 @@
     <div class="item"><div class="when">J2 — 12h–13h</div><div class="what">Dépôt des livrables</div>
       <p>Dernière soumission P4 (fusion WBF des seeds d'AquaLens-Pro) par A. Dossier compressé : modèles .pt/.onnx/.tflite (Pro et Pico), firmware, code, seeds, Pareto, schéma de l'agent, rapport PDF de 10 pages. Assemblage par C.</p></div>
     <div class="item"><div class="when">J2 — 13h–16h</div><div class="what">Pitch</div>
-      <p>5 minutes chronométrées, deux ESP32 face au bac d'eau trouble + mission Stonefish en direct (section ★★).</p></div>
+      <p>5 minutes chronométrées, deux ESP32 face au bac d'eau trouble + mission BlueROV2 dans Gazebo en direct, le tout piloté depuis le tableau de bord (section ★★).</p></div>
   </div>
 </section>
 
@@ -261,6 +347,15 @@
   </div>
 
   <p><b>Erreur à ne pas commettre :</b> vouloir déployer une famille DETR. D-FINE-S (10,2 M paramètres) pèse ≈ 10 Mo même en INT8 : plus que les 4 Mo de flash. RF-DETR-Nano (30,5 M) encore plus. Ces familles ne servent qu'au bonus de comparaison, sur GPU.</p>
+
+  <div class="tcap">Les 8 familles dans la plateforme : intégration par paliers <span class="new">RÉV. 3</span></div>
+  <table>
+    <tr><th>Palier</th><th>Familles</th><th>Quand</th><th>Pourquoi ce rang</th></tr>
+    <tr class="active"><td>1 — obligatoire</td><td>YOLO11s (baseline P2), YOLO26n + AquaLens (Pro), YOLO26-pico + AquaLens (ESP32)</td><td>J1 14h → J2 07h</td><td>Porte P2, P3, P4, P5 : 75 pts</td></tr>
+    <tr><td>2 — bonus +5</td><td>D-FINE-S + recette DEIM</td><td>Tâche de fond J1 23h → J2 07h</td><td>Seule famille DETR nécessaire pour une comparaison « plusieurs familles »</td></tr>
+    <tr><td>3 — si GPU libre</td><td>YOLOv12n, RF-DETR-Nano, puis YOLOv13n / RT-DETRv2</td><td>Uniquement en temps GPU inoccupé</td><td>Enrichit le tableau comparatif, sans points supplémentaires (le bonus vaut +5 dès 3 familles)</td></tr>
+  </table>
+  <p>Grâce à l'interface <code>Detector</code>, chaque famille ajoutée apparaît automatiquement dans le tableau de bord et dans le Pareto. Le coût marginal est l'entraînement, pas le code. Les familles du palier 3 sont évaluées en 1 seed et étiquetées ainsi : on ne mélange pas des résultats 1-seed et 3-seeds dans une même conclusion.</p>
 
   <div class="tcap">Arbre de décision par carte embarquée</div>
   <table>
@@ -433,21 +528,83 @@ idf.py set-target esp32 && idf.py build flash monitor</pre>
     <tr><td>9</td><td>Execute Command</td><td><code>python plot_pareto.py</code> → PNG</td></tr>
     <tr><td>10</td><td>Notification</td><td>Message avec le PNG</td></tr>
   </table>
+  <p><b>Lien avec le tableau de bord :</b> le bouton « Lancer une campagne » du tableau de bord appelle le <b>webhook</b> n8n (nœud 1 en mode Webhook). Les résultats écrits par l'agent dans SQLite (nœud 7) s'affichent dans l'onglet comparaison, et le Pareto (nœud 9) y est publié. L'agent reste l'acteur qui décide et exécute (exigence du barème) ; le tableau de bord n'en est que l'interface. La campagne « robustesse » (balayage de turbidité dans Gazebo, voir bonus) est un second workflow sur le même modèle.</p>
   <p>Une capture d'écran du canevas n8n sert de « schéma du workflow » exigé dans les livrables. <b>Version dégradée</b> si le temps manque : un script Python unique qui boucle sur la grille, flashe, mesure, journalise en CSV et trace le Pareto (perte probable de 2–3 pts sur les 10, mais mieux que 0).</p>
 </section>
 
 <!-- ============================ BONUS SIMULATION ============================ -->
 <section>
-  <h2><span class="num">bonus</span>Expérimentation par simulation</h2>
-  <p class="sub">+10 points — le bonus le plus rentable, avec le vrai microcontrôleur dans la boucle</p>
+  <h2><span class="num">bonus</span>Expérimentation par simulation — Gazebo + PX4 + BlueROV2</h2>
+  <p class="sub">+10 points — l'environnement existe déjà, et le vrai microcontrôleur est dans la boucle</p>
+
+  <div class="callout ok">
+    <div class="tag">Acquis de l'équipe (avant le coup d'envoi)</div>
+    <p style="margin:0">PX4 SITL + Gazebo Harmonic avec un <b>BlueROV2 Heavy</b> simulé (8 propulseurs), contrôleur PX4, télémétrie MAVLink, fond réaliste <b>Portuguese Ledge</b>, environnement peu profond sur mesure, éclairage et brouillard sous-marins. <b>Reste à faire pendant le challenge :</b> caméra RGB avant, débris, scénarios, pont vers l'ESP32 et machine à états de mission. C'est pourquoi ce bonus passe de « risque moyen » à « risque faible ».</p>
+  </div>
+
   <div class="two">
     <div class="box"><b class="t">Palier 1 — garanti, construit en premier (~2h)</b>
-      Rejeu de mission. Les images du jeu de test (ou une vidéo) sont rejouées comme si un AUV suivait une trajectoire en « tondeuse à gazon ». Le <b>même .tflite INT8</b> que P5 tourne d'abord sur PC (interpréteur TFLite), puis sur l'ESP32 réel via le mode DEMO. Chaque détection est horodatée et associée à une position (x, y, profondeur) simulée. Sortie : journal de mission CSV, vidéo annotée, carte de couverture et de détections.</div>
-    <div class="box"><b class="t">Palier 2 — visé : Stonefish + ESP32 dans la boucle (~4–6h)</b>
-      Stonefish (ROS2 natif, socle Docker MBARI-vehicles-sim-ros2 à forker). Un AUV minimal (URDF) avec caméra avant publie sur un topic ROS2. Un <b>nœud pont</b> encode chaque image en JPEG 640×640 et l'envoie en TCP au <b>vrai ESP32</b>. Les boîtes reviennent dans ROS2 et alimentent la machine à états SEARCH → DETECT → MARK. À 2–5 FPS, on règle la vitesse de l'AUV (ou on ralentit le temps simulé) pour rester réaliste. C'est le rythme d'un vrai AUV lent équipé de ce calculateur.</div>
+      Rejeu de mission. Les images du jeu de test (ou une vidéo) sont rejouées comme si un ROV suivait une trajectoire en « tondeuse à gazon ». Le <b>même .tflite INT8</b> que P5 tourne d'abord sur PC (<code>TFLiteDetector</code>), puis sur l'ESP32 réel (<code>ESP32Detector</code>). Chaque détection est horodatée et associée à une position simulée. Sortie : journal de mission CSV, vidéo annotée, carte de couverture et de détections.</div>
+    <div class="box"><b class="t">Palier 2 — visé : BlueROV2 piloté par l'ESP32 (~4–6h)</b>
+      La caméra avant du BlueROV2 publie sur Gazebo Transport. Un <b>pont Python</b> encode chaque image en JPEG 640×640 et l'envoie en TCP à l'<b>ESP32 réel</b>. Les boîtes reviennent et alimentent la machine à états SEARCH → DETECT → MARK. Celle-ci envoie des <b>consignes MAVLink</b> à PX4 (MAVSDK-Python ou pymavlink, mode offboard) : trajectoire tondeuse en SEARCH, ralentissement et stationnement en DETECT, position NED du déchet journalisée en MARK.</div>
   </div>
-  <p><b>Pas de micro-ROS sur la carte :</b> sa pile, celle du Wi-Fi et l'arena TFLM ne tiendront pas ensemble dans 520 Ko. Un socket TCP simple, avec le pont côté PC, suffit et reste robuste.</p>
-  <p><b>Recommandation :</b> le palier 1 est construit en premier dans tous les cas. L'objectif affiché reste le palier 2, car la mission simulée est alors <b>calculée par le même microcontrôleur, avec le même fichier, que celui mesuré par le jury</b>. Ce n'est plus une approximation : c'est de la simulation avec le matériel dans la boucle (HIL), la pratique standard de validation en robotique embarquée. HoloOcean reste le repli si Stonefish bloque après J1 23h.</p>
+
+  <h3>Ce qu'il faut ajouter au monde existant</h3>
+  <table>
+    <tr><th>Élément</th><th>Réalisation</th><th>Note</th></tr>
+    <tr><td>Caméra RGB avant</td><td>Capteur <code>camera</code> sur le modèle BlueROV2, 640×640, ~10 Hz</td><td>L'ESP32 en consomme 2–5 Hz : le pont n'envoie que la dernière image disponible (pas de file d'attente qui dérive)</td></tr>
+    <tr><td>Vérité terrain automatique</td><td>Capteur <code>boundingbox_camera</code> de Gazebo Harmonic, aligné sur la caméra RGB (à vérifier dans notre version de gz-sim ; sinon projection des poses 3D connues des débris)</td><td>Donne le rappel et le mAP <b>en simulation</b> sans annoter une seule image</td></tr>
+    <tr><td>Débris</td><td>Maillages simples (bouteille, sac, filet, canette) texturés avec des crops du jeu d'entraînement, posés sur le fond</td><td>Le jury juge le réalisme de la mission, pas le photoréalisme</td></tr>
+    <tr><td>Scénarios</td><td>Fichiers de configuration : densité du brouillard, éclairage, nombre et répartition des débris, vitesse du ROV, bruit de cap</td><td>Rejouables à l'identique (graine fixe)</td></tr>
+  </table>
+
+  <h3>L'expérience scientifique que seule la simulation permet : le balayage de turbidité</h3>
+  <p>On fait varier la densité du brouillard Gazebo par paliers (ex. 6 niveaux), avec le même parcours et les mêmes débris. On mesure le <b>rappel de Pico-A et de Pico-E sur l'ESP32</b> à chaque palier. Le résultat est une courbe « rappel vs turbidité » : c'est la preuve contrôlée et répétable de la robustesse revendiquée par AquaLens, qui complète la démo du bac (réelle mais non contrôlée). La campagne est lancée par l'agent n8n.</p>
+
+  <div class="callout warn">
+    <div class="tag">Honnêteté sur l'écart simulation / réel</div>
+    <p style="margin:0">Les rendus Gazebo ne ressemblent pas aux images de la base : les valeurs absolues de mAP en simulation seront plus basses et ne se comparent pas au jeu de test. On n'exploite en simulation que des <b>comparaisons relatives</b> (A vs E, faible vs fort brouillard) et la réussite de la mission. Simulation et vidéos réelles sont deux sources d'évaluation <b>complémentaires</b>, jamais fusionnées ni présentées comme synchronisées.</p>
+  </div>
+  <p><b>Pas de micro-ROS sur la carte</b> (sa pile + Wi-Fi + arena TFLM ne tiennent pas dans 520 Ko). Un socket TCP simple, avec le pont côté PC, suffit. Le débit de 2–5 Hz impose une vitesse de ROV faible (≈ 0,2–0,3 m/s) ou un temps simulé ralenti : c'est réaliste pour un ROV d'inspection équipé de ce calculateur, et on le dit.</p>
+</section>
+
+<!-- ============================ VIDÉOS RÉELLES ============================ -->
+<section>
+  <h2><span class="num">C</span>Benchmark sur vidéos ROV réelles <span class="new">RÉV. 3</span></h2>
+  <p class="sub">La simulation ne suffit pas : le modèle généralise-t-il à de vraies plongées ?</p>
+  <ol style="font-size:9.5pt">
+    <li>Sélectionner 3–5 vidéos ROV publiques avec des déchets visibles, de conditions variées (eau claire, trouble, faible lumière). Source, licence et usage déclarés dans le rapport comme donnée externe (§3).</li>
+    <li>Extraire les trames à intervalle fixe (ex. 1 trame/s), recadrer et redimensionner en 640×640, encoder en JPEG à la même qualité que le banc.</li>
+    <li>Passer les mêmes trames dans tous les <code>Detector</code> : Pro, D-FINE (GPU), Pico-A et Pico-E (sur l'ESP32 en mode DEMO ou en <code>TFLiteDetector</code> sur PC pour aller vite).</li>
+    <li>Stocker détections et latences dans SQLite, dans les mêmes tables que le reste.</li>
+    <li><b>Sans vérité terrain :</b> nombre de détections, confiance moyenne, stabilité temporelle (une détection qui clignote d'une trame à l'autre est suspecte), accord entre modèles. Indicateurs qualitatifs, présentés comme tels.</li>
+    <li><b>Si le temps le permet (~45 min) :</b> annoter ~100 trames dans Roboflow pour obtenir un vrai mAP « vidéos réelles ». Il s'ajoute au test de généralisation BePLi.</li>
+  </ol>
+  <p>Ce bloc nourrit l'argument d'originalité de P3 et la section « limites » du rapport : il montre où AquaLens aide hors de la base officielle, et où il n'aide pas.</p>
+</section>
+
+<!-- ============================ TABLEAU DE BORD ============================ -->
+<section>
+  <h2><span class="num">D</span>Tableau de bord temps réel <span class="new">RÉV. 3</span></h2>
+  <p class="sub">La vitrine du pitch — utile, mais aucun point direct : il se construit après ce qui en rapporte</p>
+
+  <table>
+    <tr><th>Onglet</th><th>Contenu</th><th>Source</th></tr>
+    <tr><td>1. ROV en direct</td><td>Flux caméra Gazebo, position/orientation, profondeur, état de la mission (SEARCH/DETECT/MARK), état de la simulation</td><td>Pont caméra + télémétrie MAVLink (pymavlink) → WebSocket</td></tr>
+    <tr><td>2. Détection</td><td>Boîtes, classes, confiances, compteur de déchets, latence et FPS, <b>modèle actif et backend</b> (GPU / PC / ESP32), puissance instantanée de l'ESP32 (INA219)</td><td>Service d'inférence</td></tr>
+    <tr><td>3. Comparaison</td><td>mAP50, mAP50-95, précision, rappel, FPS, latence, taille, RAM, énergie (ESP32 seulement), courbe rappel vs turbidité, Pareto</td><td>SQLite (runs de l'agent)</td></tr>
+    <tr><td>4. Expériences</td><td>Choix du modèle, du jeu de données ou de la vidéo, du scénario de simulation ; bouton « lancer » → webhook n8n ; historique des runs</td><td>n8n + SQLite</td></tr>
+  </table>
+
+  <div class="callout">
+    <div class="tag">Garde-fous de périmètre</div>
+    <ul style="margin:0">
+      <li><b>Pile :</b> FastAPI + WebSockets côté serveur. Côté client, une seule page HTML/JS servie par FastAPI (graphiques avec Chart.js). Next.js seulement si C le maîtrise déjà parfaitement : on ne monte pas un projet front en pleine nuit.</li>
+      <li><b>Ordre de construction :</b> onglet 2 (indispensable à la démo) → onglet 1 → onglet 3 → onglet 4. Ce qui n'est pas prêt à J2 11h est retiré, pas montré à moitié.</li>
+      <li><b>Le tableau de bord ne mesure rien d'officiel :</b> les chiffres P5 viennent du protocole de mesure (wattmètre, journaux série), affichés ensuite par le tableau de bord, jamais l'inverse.</li>
+      <li><b>Étiquetage :</b> toute latence affiche son backend. Une latence GPU n'apparaît jamais à côté de celle de l'ESP32 sans cette étiquette.</li>
+    </ul>
+  </div>
 </section>
 
 <!-- ============================ ★★ WOW ============================ -->
@@ -461,9 +618,21 @@ idf.py set-target esp32 && idf.py build flash monitor</pre>
   <p>Le rendu est physique et immédiat. Le jury n'a pas besoin de lire une boîte englobante : il <i>entend</i> la différence. Et c'est la preuve expérimentale en direct du gain P3, obtenue sur un calculateur de quelques euros consommant de l'ordre du watt (chiffre exact = la mesure P5).</p>
   <div class="callout">
     <div class="tag">Second écran, en simultané</div>
-    <p style="margin:0">La mission Stonefish tourne en parallèle, et son détecteur est <b>l'ESP32 n°2 lui-même</b>, qui alterne entre les images du bac et celles de la simulation (ou un troisième ESP32 dédié si on en a un). Le jury voit le même microcontrôleur, au même instant, détecter dans l'eau réelle et piloter la mission simulée.</p>
+    <p style="margin:0">La mission BlueROV2 tourne dans Gazebo, affichée dans le tableau de bord. Son détecteur est <b>l'ESP32 n°3</b>, avec le même firmware et le même <code>.tflite</code> que le n°2 (s'il n'y a que deux cartes, le n°2 alterne entre le bac et la simulation, à débit réduit). Le jury voit le même modèle, sur le même microcontrôleur, détecter dans l'eau réelle et piloter un ROV simulé.</p>
   </div>
-  <p>Enchaînement du pitch : contribution → preuve live (bac, deux cartes) → preuve live (mission HIL) → preuve quantitative (Pareto mesuré sur la carte) → mise en contexte opérationnelle (un module de détection à quelques euros et moins d'un watt pour des flottes de petits ROV).</p>
+
+  <div class="tcap">Scénario de démonstration (5 minutes, piloté depuis le tableau de bord)</div>
+  <table>
+    <tr><th>#</th><th>Étape</th><th>Durée</th><th>Ce que le jury retient</th></tr>
+    <tr><td>1</td><td>Problème et contribution : images sous-marines dégradées, AquaLens en une phrase</td><td>40 s</td><td>Pourquoi c'est difficile</td></tr>
+    <tr><td>2</td><td>Bac d'eau trouble : deux ESP32, on trouble l'eau, la carte de base s'éteint, AquaLens continue</td><td>70 s</td><td>Le gain est réel, sur 5 € de matériel</td></tr>
+    <tr><td>3</td><td>Tableau de bord : BlueROV2 dans Gazebo, flux caméra, boîtes, télémétrie, mission SEARCH→DETECT→MARK pilotée par l'ESP32</td><td>60 s</td><td>Ça tient dans un vrai scénario de robot</td></tr>
+    <tr><td>4</td><td>Bascule Pico-A ↔ Pico-E en direct, puis courbe « rappel vs turbidité » de la simulation</td><td>30 s</td><td>Robustesse mesurée, pas seulement montrée</td></tr>
+    <tr><td>5</td><td>Vidéo ROV réelle passée dans la même chaîne</td><td>20 s</td><td>Généralisation hors base</td></tr>
+    <tr><td>6</td><td>Onglet comparaison : familles (GPU) vs Pico (ESP32), Pareto précision–latence–énergie de l'agent, chiffres P5</td><td>50 s</td><td>Quel modèle, pour quel robot, à quel coût</td></tr>
+    <tr><td>7</td><td>Conclusion opérationnelle</td><td>30 s</td><td>Une plateforme réutilisable</td></tr>
+  </table>
+  <p>Fil conducteur : <i>pas seulement « ce que l'IA détecte », mais quel modèle fonctionne le mieux, dans quelles conditions, et s'il tient sur le calculateur d'un vrai robot sous-marin</i>. Pour nous, la réponse est un microcontrôleur de quelques euros, de l'ordre du watt (chiffre exact = la mesure P5).</p>
   <p>Répéter le pitch complet au moins 3 fois avant 13h J2, dont une fois avec la démo réelle. Le Wi-Fi de l'événement peut être saturé : le PC crée son <b>propre point d'accès</b> (hotspot) pour les ESP32. Le firmware garde aussi un repli série USB, plus lent mais insensible au Wi-Fi.</p>
 </section>
 
@@ -478,9 +647,9 @@ idf.py set-target esp32 && idf.py build flash monitor</pre>
     <tr><td>2</td><td>Données : stats avant/après équilibrage, split test, prétraitement, chaîne <code>pico_preprocess()</code></td></tr>
     <tr><td>3</td><td>Baseline : famille choisie, hyperparamètres, justification ; architecture à deux étages Pro/Pico</td></tr>
     <tr><td>4–6</td><td>AquaLens : ScatterAug + AquaGain, état de l'art, ablation Pro (5 variantes) et Pico (A vs E), stats multi-seeds</td></tr>
-    <tr><td>7</td><td>Résultats jeu de test (mAP50-95, rappel) + généralisation BePLi</td></tr>
+    <tr><td>7</td><td>Résultats jeu de test (mAP50-95, rappel) + généralisation BePLi + vidéos ROV réelles + comparatif multi-familles</td></tr>
     <tr><td>8</td><td>Embarqué : <b>ESP32-WROOM-32S (Xtensa LX6 240 MHz, 520 Ko SRAM, 4 Mo flash, sans PSRAM), TFLite INT8, TFLM</b> ; FPS, latence, RAM, énergie, température, perte INT8 ; réponse du jury sur le 640</td></tr>
-    <tr><td>9</td><td>Agent IA + Pareto mesuré sur la carte + schéma du workflow / simulation HIL</td></tr>
+    <tr><td>9</td><td>Plateforme (interface commune, tableau de bord), agent IA + Pareto mesuré sur la carte + schéma du workflow, simulation Gazebo/PX4 avec ESP32 dans la boucle + courbe rappel vs turbidité</td></tr>
     <tr><td>10</td><td>Limites (résolution interne, petits objets), pistes (ESP32-S3 + PSRAM, ESP-DL), reproductibilité</td></tr>
   </table>
   <p>Chaque membre rédige sa section au fil des résultats. Tenir <code>versions.txt</code> (dont la version d'ESP-IDF, le commit de esp-tflite-micro et la version d'Ultralytics) et <code>seeds.txt</code> à jour dès le premier entraînement : 4 points de reproductibilité gratuits.</p>
@@ -491,8 +660,9 @@ idf.py set-target esp32 && idf.py build flash monitor</pre>
   <h2><span class="num">—</span>Risques &amp; échelle de repli</h2>
   <p class="sub">Que couper, dans quel ordre, si le temps manque</p>
   <div class="flow">
-    <span class="s">Protéger P1·P2·P4·P5·P7</span><span class="a">→</span><span class="s">Protéger P3 (AquaLens-Pro)</span><span class="a">→</span><span class="s">Ablation Pico A vs E</span><span class="a">→</span><span class="s">Simulation palier 1</span><span class="a">→</span><span class="s">Agent n8n complet</span><span class="a">→</span><span class="s">Bonus multi-archi</span><span class="a">→</span><span class="s">Simulation palier 2 (HIL)</span>
+    <span class="s">Protéger P1·P2·P4·P5·P7</span><span class="a">→</span><span class="s">Protéger P3 (AquaLens-Pro)</span><span class="a">→</span><span class="s">Ablation Pico A vs E</span><span class="a">→</span><span class="s">Simulation palier 1</span><span class="a">→</span><span class="s">Agent n8n complet</span><span class="a">→</span><span class="s">Simulation palier 2 (HIL Gazebo)</span><span class="a">→</span><span class="s">Bonus multi-archi</span><span class="a">→</span><span class="s">Tableau de bord complet</span><span class="a">→</span><span class="s">Vidéos réelles annotées</span><span class="a">→</span><span class="s">Familles palier 3</span>
   </div>
+  <p style="font-size:9pt">On protège de gauche à droite et on coupe de droite à gauche. Le palier 2 de simulation passe avant le bonus multi-archi : il vaut +10 contre +5, et l'environnement Gazebo existe déjà.</p>
   <div class="tcap">Risques identifiés</div>
   <table>
     <tr><th>Risque</th><th>Impact</th><th>Mitigation</th></tr>
@@ -505,19 +675,69 @@ idf.py set-target esp32 && idf.py build flash monitor</pre>
     <tr><td>Brownout (chute de tension) lors des pics Wi-Fi, câble USB de charge seule, pilote CH340/CP210x</td><td>Redémarrages, carte invisible</td><td>Câbles de données testés à J1 13h ; port USB alimenté ; condensateur de 470 µF sur 5V si besoin ; ESP32 de rechange</td></tr>
     <tr><td>Session Colab/Kaggle coupée la nuit</td><td>Perte de runs d'ablation</td><td>Checkpoint toutes les ~10 epochs, <code>--resume</code></td></tr>
     <tr><td>Wi-Fi de l'événement saturé pendant le pitch</td><td>Démo figée</td><td>Hotspot dédié du PC ; repli série USB ; vidéo de secours enregistrée la veille</td></tr>
+    <tr><td>Le tableau de bord dévore la nuit de C</td><td>Simulation palier 2 ou P6 non livrés</td><td>Construit à J2 07h seulement, page unique, ordre des onglets imposé ; coupé avant tout point du barème</td></tr>
+    <tr><td>Gazebo + PX4 + le rendu caméra saturent le PC de démo</td><td>Simulation saccadée pendant le pitch</td><td>Caméra à ~10 Hz, ombres désactivées, mode headless + flux vers le tableau de bord ; PC séparé pour l'entraînement</td></tr>
+    <tr><td>Écart simulation / réel (rendus Gazebo peu réalistes)</td><td>Détections faibles en simulation</td><td>Textures issues de la base ; comparaisons relatives seulement (A vs E, turbidité) ; jamais mélangées avec le jeu de test</td></tr>
+    <tr><td>Débit ESP32 (2–5 Hz) trop lent pour la mission</td><td>Débris manqués par le ROV</td><td>Vitesse ROV ≈ 0,2–0,3 m/s, stationnement en DETECT ; le pont n'envoie que la dernière image</td></tr>
   </table>
 
   <div class="tcap">Matériel à apporter <span class="new">NOUVEAU</span></div>
   <table>
     <tr><th>Qté</th><th>Élément</th><th>Usage</th></tr>
-    <tr><td>3</td><td>ESP32-WROOM-32S DevKit 38 broches (identiques)</td><td>n°1 base, n°2 AquaLens, n°3 rechange / simulation</td></tr>
+    <tr><td>3</td><td>ESP32-WROOM-32S DevKit 38 broches (identiques)</td><td>n°1 base, n°2 AquaLens, n°3 détecteur de la mission Gazebo (et rechange)</td></tr>
     <tr><td>3+</td><td>Câbles micro-USB <b>de données</b> testés</td><td>Flash, alimentation, série</td></tr>
     <tr><td>1</td><td>Wattmètre USB avec journalisation (UM25C / FNB58)</td><td>Mesure officielle de l'énergie</td></tr>
     <tr><td>1</td><td>Module INA219 + fils Dupont + platine d'essai</td><td>Recoupement de la puissance</td></tr>
     <tr><td>1–2</td><td>Sonde DS18B20 + résistance de 4,7 kΩ + ruban Kapton</td><td>Température</td></tr>
     <tr><td>2</td><td>Buzzers + LED + résistances de 330 Ω</td><td>Démo</td></tr>
     <tr><td>1</td><td>Bac transparent, répliques de déchets, lait/argile/colorant, webcam USB</td><td>Démo eau trouble</td></tr>
+    <tr><td>1</td><td>PC de démo avec Gazebo Harmonic + PX4 SITL + BlueROV2 déjà installés et testés + routeur ou hotspot dédié</td><td>Simulation, tableau de bord, réseau des ESP32</td></tr>
   </table>
+</section>
+
+<!-- ============================ PILE + STRUCTURE ============================ -->
+<section>
+  <h2><span class="num">—</span>Pile technique &amp; structure du dépôt <span class="new">RÉV. 3</span></h2>
+  <p class="sub">Ajustées à notre matériel : un PC/GPU d'entraînement, un PC de démo, trois ESP32</p>
+  <table>
+    <tr><th>Composant</th><th>Technologie</th></tr>
+    <tr><td>Entraînement, évaluation</td><td>Python, PyTorch, Ultralytics (YOLO11/26/12), dépôt officiel D-FINE/DEIM, pycocotools, OpenCV</td></tr>
+    <tr><td>Export</td><td><code>.pt</code> + <code>.onnx</code> (tous, livrables) ; TFLite INT8 complet (Pico) ; <s>TensorRT / NCNN</s> hors périmètre faute de matériel</td></tr>
+    <tr><td>Firmware embarqué</td><td>ESP-IDF v5.x, esp-tflite-micro + ESP-NN, esp_jpeg (TJpgDec), LittleFS, lwIP (TCP), pilotes INA219 / DS18B20</td></tr>
+    <tr><td>Simulation</td><td>Gazebo Harmonic, PX4 SITL, BlueROV2 Heavy, Gazebo Transport (Python) ; ROS 2 seulement si déjà présent dans l'environnement</td></tr>
+    <tr><td>Communication robot</td><td>MAVLink (pymavlink ou MAVSDK-Python, mode offboard)</td></tr>
+    <tr><td>Service d'inférence + API</td><td>FastAPI, WebSockets, SQLite</td></tr>
+    <tr><td>Interface</td><td>Page HTML/JS + Chart.js servie par FastAPI (Next.js seulement si déjà maîtrisé)</td></tr>
+    <tr><td>Agent IA</td><td>n8n (webhook + Execute Command), scripts Python</td></tr>
+    <tr><td>Suivi d'expériences</td><td>SQLite + CSV, <code>versions.txt</code>, <code>seeds.txt</code></td></tr>
+  </table>
+
+<pre>AquaLens/
+├── ai/
+│   ├── datasets/          # split figé + manifeste SHA-256, scripts d'équilibrage
+│   ├── preprocessing/     # pico_preprocess() partagé, ScatterAug, CLAHE (variante B)
+│   ├── models/            # aquagain.py, yaml YOLO26-pico, configs D-FINE/DEIM
+│   ├── detectors/         # interface Detector : ultralytics, dfine, tflite_pc, esp32_remote
+│   ├── training/          # train.py --model --variant --seed (--resume)
+│   ├── export/            # export_pico.py, inspect_ops.py, calibration INT8
+│   └── evaluation/        # COCO eval, stats multi-seeds, soumission P4
+├── firmware/esp32/        # projet ESP-IDF : modes BENCH / DEMO, deux modèles en flash
+├── bench/                 # bench_serial.py, lecture INA219/DS18B20, protocole P5
+├── simulation/
+│   ├── worlds/            # monde existant (Portuguese Ledge) + débris
+│   ├── models/            # BlueROV2 Heavy + caméra avant + boundingbox_camera
+│   ├── scenarios/         # niveaux de brouillard, lumière, densité de débris
+│   └── bridge/            # pont caméra → ESP32, machine à états, MAVLink
+├── real_world/            # vidéos (références + licences), extraction de trames, évaluation
+├── platform/
+│   ├── api/               # FastAPI + WebSockets, stockage SQLite
+│   └── dashboard/         # page unique
+├── agent/                 # workflows n8n exportés (JSON) + capture du canevas
+├── experiments/           # résultats, Pareto, courbes de robustesse
+├── report/                # rapport 10 pages, figures
+├── versions.txt, seeds.txt
+└── README.md</pre>
+  <p style="font-size:9pt">Structure cible, pas une obligation d'implémenter chaque dossier : un dossier vide à J2 12h est simplement supprimé du livrable.</p>
 </section>
 
 <!-- ============================ ANNEXE ============================ -->
@@ -532,7 +752,7 @@ idf.py set-target esp32 && idf.py build flash monitor</pre>
     <li><b>Détection sous-marine avec attention :</b> AIN-YOLO, MAW-YOLOv11, YOLOv8-UOD. Elles modifient le backbone plutôt que l'entrée, et aucune ne vise un microcontrôleur.</li>
     <li><b>TinyML / détection sur MCU <span class="new">NOUVEAU</span> :</b> TensorFlow Lite Micro (David et al., MLSys 2021) ; ESP-NN (noyaux optimisés d'Espressif, très optimisés sur ESP32-S3, gain plus modeste sur l'ESP32 classique) ; MCUNet / MCUNetV2 (Lin et al., NeurIPS 2020/2021 : conception conjointe réseau/moteur, inférence par patchs pour réduire la mémoire de pointe) ; FOMO d'Edge Impulse (détection par centroïdes sur MCU, alternative sans boîtes, non retenue car P4/P5 exigent des boîtes COCO). ESP-DL v3 vise surtout l'ESP32-S3/P4 : pour l'ESP32 classique, esp-tflite-micro est le chemin le plus sûr.</li>
     <li><b>Repères de gain mAP publiés :</b> +0,8 à +5,6 pts de mAP50-95 par rapport à une baseline YOLO sur RUOD/Brackish/UTDAC2020. Un gain de 2 à 5 pts pour AquaLens est un objectif réaliste.</li>
-    <li><b>Simulateurs :</b> Stonefish (retenu), HoloOcean (repli), UUV Simulator/DAVE.</li>
+    <li><b>Simulateurs :</b> Gazebo Harmonic + PX4 SITL + BlueROV2 Heavy (retenu, déjà opérationnel dans l'équipe) ; alternatives citées : Stonefish, HoloOcean, UUV Simulator/DAVE.</li>
   </ul>
 
   <div class="tcap">Tableau de référence des 8 familles — à re-mesurer avant de citer comme résultats</div>
@@ -555,10 +775,10 @@ idf.py set-target esp32 && idf.py build flash monitor</pre>
 
   <div class="callout ok">
     <div class="tag">Décisions matérielles et humaines de cette édition</div>
-    <p style="margin:0">Carte confirmée : <b>ESP32-WROOM-32S, carte de développement 38 broches</b>, catégorie Microcontrôleur. Jetson Orin Nano abandonné. Les lignes « GPU embarqué » et « Monocarte » restent en référence. Équipe confirmée : 3 membres sur 3 pistes parallèles, et la piste B est désormais entièrement dédiée à l'ESP32 (Pico + firmware + mesures).</p>
+    <p style="margin:0">Carte confirmée : <b>ESP32-WROOM-32S, carte de développement 38 broches</b>, catégorie Microcontrôleur. Jetson Orin Nano abandonné. Les lignes « GPU embarqué » et « Monocarte » restent en référence. Équipe confirmée : 3 membres sur 3 pistes parallèles, et la piste B est désormais entièrement dédiée à l'ESP32 (Pico + firmware + mesures). Simulation confirmée : environnement Gazebo Harmonic + PX4 SITL + BlueROV2 Heavy existant de l'équipe (piste C), qui remplace Stonefish.</p>
   </div>
 
-  <div class="foot">AquaLens — plan de bataille GREENATHON 1.0 · SmallTrash-Net · révision 2 : carte ESP32-WROOM-32S (38 broches) et équipe (3 membres) confirmées — document prêt à exécuter.</div>
+  <div class="foot">AquaLens — plan de bataille GREENATHON 1.0 · SmallTrash-Net · révision 3 : plateforme de benchmarking + carte ESP32-WROOM-32S (38 broches) + simulation Gazebo/PX4/BlueROV2 + équipe (3 membres) — document prêt à exécuter.</div>
 </section>
 
 </body>
