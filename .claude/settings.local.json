@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./pdfenv/bin/pip install *)",
+      "Bash(./pdfenv/bin/python -c \"import xhtml2pdf; print\\('xhtml2pdf ok'\\)\")"
+    ]
+  }
+}
