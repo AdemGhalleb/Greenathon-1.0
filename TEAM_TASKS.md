@@ -262,7 +262,7 @@ Owns: `ai/pico/`, `firmware/esp32/`, `bench/`, `tools/mock_esp32_server.py`, `re
 
 **B smoke check** (run at every session start, rule 11): `idf.py build` succeeds in `firmware/esp32`; `pytest tests/contracts -k c3 -q` passes against the mock (from B-12 on) and, with a board plugged in, `ESP32_HOST=<ip> pytest tests/contracts -k c3` passes (from B-11 on).
 
-- [ ] **B-00** Setup: `requirements/B.txt`, `progress/B.md` with a first entry, contract test `tests/contracts/test_c3_protocol.py` (FRAME → RESULT with valid JSON and boxes inside 640×640; CMD set_model → ACK; ping), parameterized by `ESP32_HOST` (default = mock on localhost). — *Done when:* the test exists and skips cleanly when no server is reachable. *(20 min)*
+- [x] **B-00** Setup: `requirements/B.txt`, `progress/B.md` with a first entry, contract test `tests/contracts/test_c3_protocol.py` (FRAME → RESULT with valid JSON and boxes inside 640×640; CMD set_model → ACK; ping), parameterized by `ESP32_HOST` (default = mock on localhost). — *Done when:* the test exists and skips cleanly when no server is reachable. *(20 min)* — ✅ `pytest tests/contracts -q` → 6 passed (mock); `ESP32_HOST=127.0.0.1 ESP32_PORT=9 pytest tests/contracts` → 6 skipped (1a099be)
 
 ### Phase 1 — Toolchain & hardware de-risking (J1 13:00 → 14:30)
 - [ ] **B-01** Install ESP-IDF v5.x; build + flash the `esp-tflite-micro` **person_detection** example; record its latency (our MAC/s yardstick). Confirm **no PSRAM** in the boot log; note the CPU frequency. Append versions to `versions.txt`. — *Done when:* example runs on the board; numbers written in `report/sections/B_embedded.md`. *(1 h)*
@@ -270,8 +270,8 @@ Owns: `ai/pico/`, `firmware/esp32/`, `bench/`, `tools/mock_esp32_server.py`, `re
 - [ ] **B-03** Check all 3 boards + USB data cables + CP210x/CH340 driver; label boards #1 (base), #2 (AquaLens), #3 (sim/spare). — *Done when:* all 3 flash and print over serial. *(15 min)*
 
 ### Phase 2 — First Pico on the board (J1 14:30 → 17:00) — **critical milestone**
-- [ ] **B-04** `ai/pico/yolo26-pico.yaml` (YOLO26 scaled: width 0.0625, depth 0.33) + `ai/pico/train_pico.py` honoring C4 (`--variant A|E --seed --imgsz 128 --width`). Training images go through `pico_preprocess` (C2 mock until A-06). — *Done when:* a 5-epoch run on `data/raw` (mock) writes `results.json`. *(45 min)*
-- [ ] **B-05** `ai/pico/export_pico.py`: Ultralytics → full-integer INT8 TFLite (200 calibration images via `pico_preprocess`, including very turbid ones) + `inspect_ops.py` (lists ops, fails if an op is not in the TFLM resolver list). Cut the graph before any TOPK/NMS-like post-processing; drop C2PSA from the yaml if it brings unsupported ops. — *Done when:* `inspect_ops.py` passes on the exported model. *(45 min)*
+- [ ] **B-04** `ai/pico/yolo26-pico.yaml` (YOLO26 scaled: width 0.0625, depth 0.33) + `ai/pico/train_pico.py` honoring C4 (`--variant A|E --seed --imgsz 128 --width`). Training images go through `pico_preprocess` (C2 mock until A-06). — *Done when:* a 5-epoch run on `data/raw` (mock) writes `results.json`. *(45 min)* — 🟡 script done, 1–3-epoch runs on coco8 write `results.json` (variants A, E); waits for `data/raw` on this machine (bb04ec4)
+- [ ] **B-05** `ai/pico/export_pico.py`: Ultralytics → full-integer INT8 TFLite (200 calibration images via `pico_preprocess`, including very turbid ones) + `inspect_ops.py` (lists ops, fails if an op is not in the TFLM resolver list). Cut the graph before any TOPK/NMS-like post-processing; drop C2PSA from the yaml if it brings unsupported ops. — *Done when:* `inspect_ops.py` passes on the exported model. *(45 min)* — 🟡 pipeline done: untrained model → `PASS all ops supported by TFLM`, 139 KB, arena ≥ 126 KB, `verify_export.py` 0.5 px; waits for the 200 `pico_preprocess` calibration images (data). Interface changes: see `experiments/pico_sizing.md` §4 (154f403)
 - [ ] **B-06** `firmware/esp32` minimal: model as a C array in flash (`xxd -i`, `alignas(16)`), static tensor arena, `MicroMutableOpResolver` with exactly the ops from `inspect_ops.py`, one Invoke on a constant input, print `invoke_ms` and `arena_used_bytes()`. CPU fixed at 240 MHz, dynamic power management off. — *Done when:* **Pico runs on the board (J1 17:00)**, numbers written down. *(1 h)*
 
 ### Phase 3 — Full pipeline + sizing (J1 17:00 → J2 01:00)
@@ -280,7 +280,7 @@ Owns: `ai/pico/`, `firmware/esp32/`, `bench/`, `tools/mock_esp32_server.py`, `re
 - [ ] **B-09** **BENCH mode:** 60 JPEGs from `data/bench_jpeg/` in a LittleFS partition, Wi-Fi off, 5 passes, serial output per C3. Partition table: both models + LittleFS fit in 4 MB. — *Done when:* `BENCH_SUMMARY` printed. *(1 h)*
 - [ ] **B-10** `bench/bench_serial.py`: reads the serial port, computes p50/p95/FPS, stores the CSV, calls `log_hw` (C4; mock = write CSV). — *Done when:* one command gives the full timing summary. *(30 min)*
 - [ ] **B-11** **HARNESS mode** (sim + pitch demo only, not used for P5): Wi-Fi STA on `AQUALENS`, TCP server per C3 (FRAME, CMD set_model/ping/set_conf, RESULT, ACK), **pico_A and pico_E both in flash** with model switch via CMD; LED GPIO2/GPIO26 + buzzer GPIO25 when a detection is above the threshold. Check memory with Wi-Fi on (arena + Wi-Fi must fit). — *Done when:* a Python client sends frames and gets RESULT JSON; switching models works without reflashing. *(2 h)*
-- [ ] **B-12** `tools/mock_esp32_server.py`: same protocol C3 on the PC with the TFLite interpreter + `pico_preprocess`. **Deliver early (before B-11 if possible)** so that C can integrate without hardware. — *Done when:* C's `ESP32Detector` works against the mock. *(45 min)*
+- [ ] **B-12** `tools/mock_esp32_server.py`: same protocol C3 on the PC with the TFLite interpreter + `pico_preprocess`. **Deliver early (before B-11 if possible)** so that C can integrate without hardware. — *Done when:* C's `ESP32Detector` works against the mock. *(45 min)* — 🟡 mock delivered (`--dummy` or `--model NAME=x.tflite`), C3 tests pass against it; waits for C's `ESP32Detector` (1a099be)
 
 ### Phase 4 — Pico ablation, quantization, measurement protocol (J1 23:00 → J2 09:00)
 - [ ] **B-13** Pico ablation with the real AquaLens blocks (A-10, A-11): **Pico-A and Pico-E × seeds 1–3** (+ Pico-C/D if time) at the chosen size; log FP32 and INT8 mAP (TFLite interpreter on the test split) via C4. QAT (5–10 epochs) if Pico-E loses more than ~1 pt more than Pico-A in INT8. — *Done when:* table `experiments/ablation_pico.md` with mean ± std. *(background)*
@@ -363,7 +363,9 @@ protect P1·P2·P4·P5·P7 → P3 Pro ablation → Pico A vs E → sim palier 1 
 
 > Format: `- [ ] <date time> <member> → <member>: <problem> — proposed fix` → tick when resolved.
 
-- _(empty)_
+- [ ] 2026-12-05 20:30 B → A (C1): frames are 16:9; letterboxing to 640×640 wastes 44 % of the pixels. At 160 px, 53 % of boxes are < 8 px with letterbox vs 44 % with a plain resize (`experiments/pico_sizing.md` §1) — proposed fix: build the 640×640 images with a **plain resize (no aspect ratio)** for every model and the bench JPEGs.
+- [ ] 2026-12-05 20:30 B → A (C2): Pico variant E does not fit: AquaGain at 160×160×3 needs an arena ≥ 225 KB (variant A: 126 KB, ceiling 150 KB) — proposed fix to decide together: gain/bias computed in C on the board in place in the input buffer, and/or `x + 0.1·dwconv(x)` folded into one conv (exact), or AquaGain on a half-resolution input (`pico_sizing.md` §4.5).
+- [ ] 2026-12-05 20:30 B → all: the Pico deviates from stock YOLO26 for the board: **ReLU instead of SiLU** (−175 ops, arena 150 → 126 KB), raw two-tensor output, 161×161 pre-padded input. Pico default input = **160** (not 128: > 50 % of boxes under 8 px) — C2 mock `pico_preprocess` default size should be 160. Ask the jury with B-02 whether "YOLO26 with ReLU" still counts as a listed network; fallback `--act "nn.SiLU()"` (arena 150 KB).
 
 ---
 
