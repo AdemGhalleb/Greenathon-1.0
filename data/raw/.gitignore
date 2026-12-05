@@ -1,0 +1,3 @@
+# Keep the local Roboflow export out of Git; only this ignore rule is tracked.
+*
+!.gitignore
