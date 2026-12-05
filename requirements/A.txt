@@ -1,0 +1,10 @@
+# Member A: data, GPU training, evaluation, and preprocessing.
+numpy
+Pillow
+PyYAML
+opencv-python
+torch
+torchvision
+ultralytics
+pycocotools
+pytest
