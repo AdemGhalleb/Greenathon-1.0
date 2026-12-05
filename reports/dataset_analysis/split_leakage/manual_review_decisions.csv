@@ -1,0 +1,6 @@
+cluster_id,manual_review_status,review_notes
+C0001,reviewed_similar_scene_not_same_frame,"Full-resolution validation/test examples show broadly similar dim seafloor scenes, but visible composition differs; not classified as a duplicate. Video/source provenance remains unknown."
+C0002,reviewed_near_identical_or_adjacent_frames,"Full-resolution train/test examples have nearly identical seafloor composition. Perceptual distance is 0; no byte-identical SHA-256 duplicate was reported. Treat as a likely repeated-frame leakage risk."
+C0007,reviewed_near_identical_or_adjacent_frames,"Full-resolution validation/test frames show the same camera view and nearly identical seabed/object layout with adjacent embedded timestamps. Treat as a likely adjacent-frame leakage risk."
+C0024,reviewed_near_identical_or_adjacent_frames,"Full-resolution train/test examples share the same video-like filename sequence and effectively identical underwater scene/frame. This is a strong likely test leakage case."
+C0069,reviewed_near_identical_or_adjacent_frames,"Full-resolution train/validation examples have identical embedded camera timestamp and nearly identical scene content. Treat as a likely adjacent-frame leakage case."
