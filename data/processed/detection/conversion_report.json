@@ -1,0 +1,165 @@
+{
+  "source_dataset_yaml": "C:\\Users\\adgha\\Downloads\\detect underwater.v1i.yolov11\\data.yaml",
+  "converted_dataset_yaml": "C:\\Users\\adgha\\Greenathon-1.0\\data\\processed\\detection\\data.yaml",
+  "source_dataset_modified": false,
+  "classes": [
+    {
+      "class_id": 0,
+      "class_name": "animal_etc"
+    },
+    {
+      "class_id": 1,
+      "class_name": "animal_fish"
+    },
+    {
+      "class_id": 2,
+      "class_name": "animal_shells"
+    },
+    {
+      "class_id": 3,
+      "class_name": "animal_sponge"
+    },
+    {
+      "class_id": 4,
+      "class_name": "animal_urchin"
+    },
+    {
+      "class_id": 5,
+      "class_name": "bag_plastic"
+    },
+    {
+      "class_id": 6,
+      "class_name": "bottle_glass"
+    },
+    {
+      "class_id": 7,
+      "class_name": "bottle_plastic"
+    },
+    {
+      "class_id": 8,
+      "class_name": "can_metal"
+    },
+    {
+      "class_id": 9,
+      "class_name": "net_plastic"
+    },
+    {
+      "class_id": 10,
+      "class_name": "rope_fiber"
+    },
+    {
+      "class_id": 11,
+      "class_name": "tire_rubber"
+    }
+  ],
+  "splits": {
+    "train": {
+      "source_image_count": 3726,
+      "converted_image_count": 3726,
+      "source_label_count": 3726,
+      "converted_label_count": 3726,
+      "source_annotation_count": 10828,
+      "source_segmentation_polygon_count": 10828,
+      "converted_box_count": 10828,
+      "empty_annotation_count_preserved": 620,
+      "annotation_formats": {
+        "segmentation": 10828
+      },
+      "class_instance_counts": {
+        "animal_etc": 1630,
+        "animal_fish": 462,
+        "animal_shells": 456,
+        "animal_sponge": 506,
+        "animal_urchin": 2899,
+        "bag_plastic": 389,
+        "bottle_glass": 937,
+        "bottle_plastic": 556,
+        "can_metal": 512,
+        "net_plastic": 410,
+        "rope_fiber": 963,
+        "tire_rubber": 1108
+      },
+      "invalid_converted_box_count": 0,
+      "image_label_correspondence_valid": true,
+      "copied_image_sha256_mismatches": 0,
+      "class_counts_match": true
+    },
+    "valid": {
+      "source_image_count": 1065,
+      "converted_image_count": 1065,
+      "source_label_count": 1065,
+      "converted_label_count": 1065,
+      "source_annotation_count": 3051,
+      "source_segmentation_polygon_count": 3051,
+      "converted_box_count": 3051,
+      "empty_annotation_count_preserved": 192,
+      "annotation_formats": {
+        "segmentation": 3051
+      },
+      "class_instance_counts": {
+        "animal_etc": 483,
+        "animal_fish": 104,
+        "animal_shells": 151,
+        "animal_sponge": 137,
+        "animal_urchin": 796,
+        "bag_plastic": 120,
+        "bottle_glass": 290,
+        "bottle_plastic": 153,
+        "can_metal": 122,
+        "net_plastic": 148,
+        "rope_fiber": 258,
+        "tire_rubber": 289
+      },
+      "invalid_converted_box_count": 0,
+      "image_label_correspondence_valid": true,
+      "copied_image_sha256_mismatches": 0,
+      "class_counts_match": true
+    },
+    "test": {
+      "source_image_count": 532,
+      "converted_image_count": 532,
+      "source_label_count": 532,
+      "converted_label_count": 532,
+      "source_annotation_count": 1407,
+      "source_segmentation_polygon_count": 1407,
+      "converted_box_count": 1407,
+      "empty_annotation_count_preserved": 101,
+      "annotation_formats": {
+        "segmentation": 1407
+      },
+      "class_instance_counts": {
+        "animal_etc": 253,
+        "animal_fish": 14,
+        "animal_shells": 67,
+        "animal_sponge": 55,
+        "animal_urchin": 354,
+        "bag_plastic": 53,
+        "bottle_glass": 137,
+        "bottle_plastic": 64,
+        "can_metal": 69,
+        "net_plastic": 59,
+        "rope_fiber": 112,
+        "tire_rubber": 170
+      },
+      "invalid_converted_box_count": 0,
+      "image_label_correspondence_valid": true,
+      "copied_image_sha256_mismatches": 0,
+      "class_counts_match": true
+    }
+  },
+  "totals": {
+    "source_images": 5323,
+    "converted_images": 5323,
+    "source_annotations": 15286,
+    "source_segmentation_polygons": 15286,
+    "converted_boxes": 15286,
+    "empty_annotations_preserved": 913
+  },
+  "visual_samples": {
+    "seed": 42,
+    "requested": 24,
+    "written": 24,
+    "index_csv": "C:\\Users\\adgha\\Greenathon-1.0\\reports\\dataset_analysis\\detection_conversion_samples\\index.csv"
+  },
+  "conversion": "Each polygon was converted to its normalized axis-aligned enclosing YOLO box: class_id x_center y_center width height. Empty label files were preserved as empty files. Source images were copied, not linked."
+}

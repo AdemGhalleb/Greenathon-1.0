@@ -1,0 +1,1613 @@
+{
+  "dataset_yaml": "C:\\Users\\adgha\\Downloads\\detect underwater.v1i.yolov11\\data.yaml",
+  "source_candidate_report": "C:\\Users\\adgha\\Greenathon-1.0\\reports\\dataset_analysis\\duplicate_report.json",
+  "cross_split_candidate_pair_count": 10417,
+  "exact_sha256_duplicate_groups": 0,
+  "candidate_hash_distance_counts": {
+    "0": 572,
+    "2": 1960,
+    "4": 3084,
+    "6": 4801
+  },
+  "automated_similarity_category_counts": {
+    "likely_near_identical_frame": 3080,
+    "likely_same_scene_or_adjacent_frame": 6043,
+    "visually_similar_candidate_review": 1294
+  },
+  "connected_component_counts_by_hash_distance_threshold": {
+    "0": 205,
+    "2": 235,
+    "4": 151,
+    "6": 125
+  },
+  "cluster_count_at_candidate_threshold": 125,
+  "largest_cluster_image_count": 768,
+  "manually_reviewed_cluster_count": 5,
+  "cluster_method": "Undirected connected components over all cross-split candidate edges at the report's pHash threshold. Components can chain through different pairs; cluster membership does not assert that every member pair is near-identical.",
+  "pixel_metric_method": "Grayscale images resized to 256x144; mean absolute and squared pixel differences and Pearson correlation are heuristic screening metrics.",
+  "automated_similarity_categories": {
+    "likely_near_identical_frame": "pHash distance <=6, mean absolute gray difference <=3, and correlation >=0.97.",
+    "likely_same_scene_or_adjacent_frame": "pHash distance <=6, mean absolute gray difference <=7, and correlation >=0.90, after the stricter category.",
+    "visually_similar_candidate_review": "Candidate not meeting either heuristic; manual inspection required."
+  },
+  "manual_review_scope": "All candidate edges are scored and included in pair contact sheets. One strongest edge per connected component is also rendered in the smaller cluster representative sheets. Only clusters with an entry in manual_review_decisions.csv are manually reviewed; non-representative edges in those clusters are marked not individually reviewed, and other candidate edges remain pending.",
+  "csv": "C:\\Users\\adgha\\Greenathon-1.0\\reports\\dataset_analysis\\split_leakage\\cross_split_similarity.csv",
+  "cluster_csv": "C:\\Users\\adgha\\Greenathon-1.0\\reports\\dataset_analysis\\split_leakage\\similarity_clusters.csv",
+  "representatives_csv": "C:\\Users\\adgha\\Greenathon-1.0\\reports\\dataset_analysis\\split_leakage\\cluster_representatives.csv",
+  "manual_decisions_csv": "C:\\Users\\adgha\\Greenathon-1.0\\reports\\dataset_analysis\\split_leakage\\manual_review_decisions.csv",
+  "contact_sheet_directory": "C:\\Users\\adgha\\Greenathon-1.0\\reports\\dataset_analysis\\split_leakage\\contact_sheets",
+  "contact_sheets": [
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0001.jpg",
+      "first_pair_id": "P00001",
+      "last_pair_id": "P00040",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0002.jpg",
+      "first_pair_id": "P00041",
+      "last_pair_id": "P00080",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0003.jpg",
+      "first_pair_id": "P00081",
+      "last_pair_id": "P00120",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0004.jpg",
+      "first_pair_id": "P00121",
+      "last_pair_id": "P00160",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0005.jpg",
+      "first_pair_id": "P00161",
+      "last_pair_id": "P00200",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0006.jpg",
+      "first_pair_id": "P00201",
+      "last_pair_id": "P00240",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0007.jpg",
+      "first_pair_id": "P00241",
+      "last_pair_id": "P00280",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0008.jpg",
+      "first_pair_id": "P00281",
+      "last_pair_id": "P00320",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0009.jpg",
+      "first_pair_id": "P00321",
+      "last_pair_id": "P00360",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0010.jpg",
+      "first_pair_id": "P00361",
+      "last_pair_id": "P00400",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0011.jpg",
+      "first_pair_id": "P00401",
+      "last_pair_id": "P00440",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0012.jpg",
+      "first_pair_id": "P00441",
+      "last_pair_id": "P00480",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0013.jpg",
+      "first_pair_id": "P00481",
+      "last_pair_id": "P00520",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0014.jpg",
+      "first_pair_id": "P00521",
+      "last_pair_id": "P00560",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0015.jpg",
+      "first_pair_id": "P00561",
+      "last_pair_id": "P00600",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0016.jpg",
+      "first_pair_id": "P00601",
+      "last_pair_id": "P00640",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0017.jpg",
+      "first_pair_id": "P00641",
+      "last_pair_id": "P00680",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0018.jpg",
+      "first_pair_id": "P00681",
+      "last_pair_id": "P00720",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0019.jpg",
+      "first_pair_id": "P00721",
+      "last_pair_id": "P00760",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0020.jpg",
+      "first_pair_id": "P00761",
+      "last_pair_id": "P00800",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0021.jpg",
+      "first_pair_id": "P00801",
+      "last_pair_id": "P00840",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0022.jpg",
+      "first_pair_id": "P00841",
+      "last_pair_id": "P00880",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0023.jpg",
+      "first_pair_id": "P00881",
+      "last_pair_id": "P00920",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0024.jpg",
+      "first_pair_id": "P00921",
+      "last_pair_id": "P00960",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0025.jpg",
+      "first_pair_id": "P00961",
+      "last_pair_id": "P01000",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0026.jpg",
+      "first_pair_id": "P01001",
+      "last_pair_id": "P01040",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0027.jpg",
+      "first_pair_id": "P01041",
+      "last_pair_id": "P01080",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0028.jpg",
+      "first_pair_id": "P01081",
+      "last_pair_id": "P01120",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0029.jpg",
+      "first_pair_id": "P01121",
+      "last_pair_id": "P01160",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0030.jpg",
+      "first_pair_id": "P01161",
+      "last_pair_id": "P01200",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0031.jpg",
+      "first_pair_id": "P01201",
+      "last_pair_id": "P01240",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0032.jpg",
+      "first_pair_id": "P01241",
+      "last_pair_id": "P01280",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0033.jpg",
+      "first_pair_id": "P01281",
+      "last_pair_id": "P01320",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0034.jpg",
+      "first_pair_id": "P01321",
+      "last_pair_id": "P01360",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0035.jpg",
+      "first_pair_id": "P01361",
+      "last_pair_id": "P01400",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0036.jpg",
+      "first_pair_id": "P01401",
+      "last_pair_id": "P01440",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0037.jpg",
+      "first_pair_id": "P01441",
+      "last_pair_id": "P01480",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0038.jpg",
+      "first_pair_id": "P01481",
+      "last_pair_id": "P01520",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0039.jpg",
+      "first_pair_id": "P01521",
+      "last_pair_id": "P01560",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0040.jpg",
+      "first_pair_id": "P01561",
+      "last_pair_id": "P01600",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0041.jpg",
+      "first_pair_id": "P01601",
+      "last_pair_id": "P01640",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0042.jpg",
+      "first_pair_id": "P01641",
+      "last_pair_id": "P01680",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0043.jpg",
+      "first_pair_id": "P01681",
+      "last_pair_id": "P01720",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0044.jpg",
+      "first_pair_id": "P01721",
+      "last_pair_id": "P01760",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0045.jpg",
+      "first_pair_id": "P01761",
+      "last_pair_id": "P01800",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0046.jpg",
+      "first_pair_id": "P01801",
+      "last_pair_id": "P01840",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0047.jpg",
+      "first_pair_id": "P01841",
+      "last_pair_id": "P01880",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0048.jpg",
+      "first_pair_id": "P01881",
+      "last_pair_id": "P01920",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0049.jpg",
+      "first_pair_id": "P01921",
+      "last_pair_id": "P01960",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0050.jpg",
+      "first_pair_id": "P01961",
+      "last_pair_id": "P02000",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0051.jpg",
+      "first_pair_id": "P02001",
+      "last_pair_id": "P02040",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0052.jpg",
+      "first_pair_id": "P02041",
+      "last_pair_id": "P02080",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0053.jpg",
+      "first_pair_id": "P02081",
+      "last_pair_id": "P02120",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0054.jpg",
+      "first_pair_id": "P02121",
+      "last_pair_id": "P02160",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0055.jpg",
+      "first_pair_id": "P02161",
+      "last_pair_id": "P02200",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0056.jpg",
+      "first_pair_id": "P02201",
+      "last_pair_id": "P02240",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0057.jpg",
+      "first_pair_id": "P02241",
+      "last_pair_id": "P02280",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0058.jpg",
+      "first_pair_id": "P02281",
+      "last_pair_id": "P02320",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0059.jpg",
+      "first_pair_id": "P02321",
+      "last_pair_id": "P02360",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0060.jpg",
+      "first_pair_id": "P02361",
+      "last_pair_id": "P02400",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0061.jpg",
+      "first_pair_id": "P02401",
+      "last_pair_id": "P02440",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0062.jpg",
+      "first_pair_id": "P02441",
+      "last_pair_id": "P02480",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0063.jpg",
+      "first_pair_id": "P02481",
+      "last_pair_id": "P02520",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0064.jpg",
+      "first_pair_id": "P02521",
+      "last_pair_id": "P02560",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0065.jpg",
+      "first_pair_id": "P02561",
+      "last_pair_id": "P02600",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0066.jpg",
+      "first_pair_id": "P02601",
+      "last_pair_id": "P02640",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0067.jpg",
+      "first_pair_id": "P02641",
+      "last_pair_id": "P02680",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0068.jpg",
+      "first_pair_id": "P02681",
+      "last_pair_id": "P02720",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0069.jpg",
+      "first_pair_id": "P02721",
+      "last_pair_id": "P02760",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0070.jpg",
+      "first_pair_id": "P02761",
+      "last_pair_id": "P02800",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0071.jpg",
+      "first_pair_id": "P02801",
+      "last_pair_id": "P02840",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0072.jpg",
+      "first_pair_id": "P02841",
+      "last_pair_id": "P02880",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0073.jpg",
+      "first_pair_id": "P02881",
+      "last_pair_id": "P02920",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0074.jpg",
+      "first_pair_id": "P02921",
+      "last_pair_id": "P02960",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0075.jpg",
+      "first_pair_id": "P02961",
+      "last_pair_id": "P03000",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0076.jpg",
+      "first_pair_id": "P03001",
+      "last_pair_id": "P03040",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0077.jpg",
+      "first_pair_id": "P03041",
+      "last_pair_id": "P03080",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0078.jpg",
+      "first_pair_id": "P03081",
+      "last_pair_id": "P03120",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0079.jpg",
+      "first_pair_id": "P03121",
+      "last_pair_id": "P03160",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0080.jpg",
+      "first_pair_id": "P03161",
+      "last_pair_id": "P03200",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0081.jpg",
+      "first_pair_id": "P03201",
+      "last_pair_id": "P03240",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0082.jpg",
+      "first_pair_id": "P03241",
+      "last_pair_id": "P03280",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0083.jpg",
+      "first_pair_id": "P03281",
+      "last_pair_id": "P03320",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0084.jpg",
+      "first_pair_id": "P03321",
+      "last_pair_id": "P03360",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0085.jpg",
+      "first_pair_id": "P03361",
+      "last_pair_id": "P03400",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0086.jpg",
+      "first_pair_id": "P03401",
+      "last_pair_id": "P03440",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0087.jpg",
+      "first_pair_id": "P03441",
+      "last_pair_id": "P03480",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0088.jpg",
+      "first_pair_id": "P03481",
+      "last_pair_id": "P03520",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0089.jpg",
+      "first_pair_id": "P03521",
+      "last_pair_id": "P03560",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0090.jpg",
+      "first_pair_id": "P03561",
+      "last_pair_id": "P03600",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0091.jpg",
+      "first_pair_id": "P03601",
+      "last_pair_id": "P03640",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0092.jpg",
+      "first_pair_id": "P03641",
+      "last_pair_id": "P03680",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0093.jpg",
+      "first_pair_id": "P03681",
+      "last_pair_id": "P03720",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0094.jpg",
+      "first_pair_id": "P03721",
+      "last_pair_id": "P03760",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0095.jpg",
+      "first_pair_id": "P03761",
+      "last_pair_id": "P03800",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0096.jpg",
+      "first_pair_id": "P03801",
+      "last_pair_id": "P03840",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0097.jpg",
+      "first_pair_id": "P03841",
+      "last_pair_id": "P03880",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0098.jpg",
+      "first_pair_id": "P03881",
+      "last_pair_id": "P03920",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0099.jpg",
+      "first_pair_id": "P03921",
+      "last_pair_id": "P03960",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0100.jpg",
+      "first_pair_id": "P03961",
+      "last_pair_id": "P04000",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0101.jpg",
+      "first_pair_id": "P04001",
+      "last_pair_id": "P04040",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0102.jpg",
+      "first_pair_id": "P04041",
+      "last_pair_id": "P04080",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0103.jpg",
+      "first_pair_id": "P04081",
+      "last_pair_id": "P04120",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0104.jpg",
+      "first_pair_id": "P04121",
+      "last_pair_id": "P04160",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0105.jpg",
+      "first_pair_id": "P04161",
+      "last_pair_id": "P04200",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0106.jpg",
+      "first_pair_id": "P04201",
+      "last_pair_id": "P04240",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0107.jpg",
+      "first_pair_id": "P04241",
+      "last_pair_id": "P04280",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0108.jpg",
+      "first_pair_id": "P04281",
+      "last_pair_id": "P04320",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0109.jpg",
+      "first_pair_id": "P04321",
+      "last_pair_id": "P04360",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0110.jpg",
+      "first_pair_id": "P04361",
+      "last_pair_id": "P04400",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0111.jpg",
+      "first_pair_id": "P04401",
+      "last_pair_id": "P04440",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0112.jpg",
+      "first_pair_id": "P04441",
+      "last_pair_id": "P04480",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0113.jpg",
+      "first_pair_id": "P04481",
+      "last_pair_id": "P04520",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0114.jpg",
+      "first_pair_id": "P04521",
+      "last_pair_id": "P04560",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0115.jpg",
+      "first_pair_id": "P04561",
+      "last_pair_id": "P04600",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0116.jpg",
+      "first_pair_id": "P04601",
+      "last_pair_id": "P04640",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0117.jpg",
+      "first_pair_id": "P04641",
+      "last_pair_id": "P04680",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0118.jpg",
+      "first_pair_id": "P04681",
+      "last_pair_id": "P04720",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0119.jpg",
+      "first_pair_id": "P04721",
+      "last_pair_id": "P04760",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0120.jpg",
+      "first_pair_id": "P04761",
+      "last_pair_id": "P04800",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0121.jpg",
+      "first_pair_id": "P04801",
+      "last_pair_id": "P04840",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0122.jpg",
+      "first_pair_id": "P04841",
+      "last_pair_id": "P04880",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0123.jpg",
+      "first_pair_id": "P04881",
+      "last_pair_id": "P04920",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0124.jpg",
+      "first_pair_id": "P04921",
+      "last_pair_id": "P04960",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0125.jpg",
+      "first_pair_id": "P04961",
+      "last_pair_id": "P05000",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0126.jpg",
+      "first_pair_id": "P05001",
+      "last_pair_id": "P05040",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0127.jpg",
+      "first_pair_id": "P05041",
+      "last_pair_id": "P05080",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0128.jpg",
+      "first_pair_id": "P05081",
+      "last_pair_id": "P05120",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0129.jpg",
+      "first_pair_id": "P05121",
+      "last_pair_id": "P05160",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0130.jpg",
+      "first_pair_id": "P05161",
+      "last_pair_id": "P05200",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0131.jpg",
+      "first_pair_id": "P05201",
+      "last_pair_id": "P05240",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0132.jpg",
+      "first_pair_id": "P05241",
+      "last_pair_id": "P05280",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0133.jpg",
+      "first_pair_id": "P05281",
+      "last_pair_id": "P05320",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0134.jpg",
+      "first_pair_id": "P05321",
+      "last_pair_id": "P05360",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0135.jpg",
+      "first_pair_id": "P05361",
+      "last_pair_id": "P05400",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0136.jpg",
+      "first_pair_id": "P05401",
+      "last_pair_id": "P05440",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0137.jpg",
+      "first_pair_id": "P05441",
+      "last_pair_id": "P05480",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0138.jpg",
+      "first_pair_id": "P05481",
+      "last_pair_id": "P05520",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0139.jpg",
+      "first_pair_id": "P05521",
+      "last_pair_id": "P05560",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0140.jpg",
+      "first_pair_id": "P05561",
+      "last_pair_id": "P05600",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0141.jpg",
+      "first_pair_id": "P05601",
+      "last_pair_id": "P05640",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0142.jpg",
+      "first_pair_id": "P05641",
+      "last_pair_id": "P05680",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0143.jpg",
+      "first_pair_id": "P05681",
+      "last_pair_id": "P05720",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0144.jpg",
+      "first_pair_id": "P05721",
+      "last_pair_id": "P05760",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0145.jpg",
+      "first_pair_id": "P05761",
+      "last_pair_id": "P05800",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0146.jpg",
+      "first_pair_id": "P05801",
+      "last_pair_id": "P05840",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0147.jpg",
+      "first_pair_id": "P05841",
+      "last_pair_id": "P05880",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0148.jpg",
+      "first_pair_id": "P05881",
+      "last_pair_id": "P05920",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0149.jpg",
+      "first_pair_id": "P05921",
+      "last_pair_id": "P05960",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0150.jpg",
+      "first_pair_id": "P05961",
+      "last_pair_id": "P06000",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0151.jpg",
+      "first_pair_id": "P06001",
+      "last_pair_id": "P06040",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0152.jpg",
+      "first_pair_id": "P06041",
+      "last_pair_id": "P06080",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0153.jpg",
+      "first_pair_id": "P06081",
+      "last_pair_id": "P06120",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0154.jpg",
+      "first_pair_id": "P06121",
+      "last_pair_id": "P06160",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0155.jpg",
+      "first_pair_id": "P06161",
+      "last_pair_id": "P06200",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0156.jpg",
+      "first_pair_id": "P06201",
+      "last_pair_id": "P06240",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0157.jpg",
+      "first_pair_id": "P06241",
+      "last_pair_id": "P06280",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0158.jpg",
+      "first_pair_id": "P06281",
+      "last_pair_id": "P06320",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0159.jpg",
+      "first_pair_id": "P06321",
+      "last_pair_id": "P06360",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0160.jpg",
+      "first_pair_id": "P06361",
+      "last_pair_id": "P06400",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0161.jpg",
+      "first_pair_id": "P06401",
+      "last_pair_id": "P06440",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0162.jpg",
+      "first_pair_id": "P06441",
+      "last_pair_id": "P06480",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0163.jpg",
+      "first_pair_id": "P06481",
+      "last_pair_id": "P06520",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0164.jpg",
+      "first_pair_id": "P06521",
+      "last_pair_id": "P06560",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0165.jpg",
+      "first_pair_id": "P06561",
+      "last_pair_id": "P06600",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0166.jpg",
+      "first_pair_id": "P06601",
+      "last_pair_id": "P06640",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0167.jpg",
+      "first_pair_id": "P06641",
+      "last_pair_id": "P06680",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0168.jpg",
+      "first_pair_id": "P06681",
+      "last_pair_id": "P06720",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0169.jpg",
+      "first_pair_id": "P06721",
+      "last_pair_id": "P06760",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0170.jpg",
+      "first_pair_id": "P06761",
+      "last_pair_id": "P06800",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0171.jpg",
+      "first_pair_id": "P06801",
+      "last_pair_id": "P06840",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0172.jpg",
+      "first_pair_id": "P06841",
+      "last_pair_id": "P06880",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0173.jpg",
+      "first_pair_id": "P06881",
+      "last_pair_id": "P06920",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0174.jpg",
+      "first_pair_id": "P06921",
+      "last_pair_id": "P06960",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0175.jpg",
+      "first_pair_id": "P06961",
+      "last_pair_id": "P07000",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0176.jpg",
+      "first_pair_id": "P07001",
+      "last_pair_id": "P07040",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0177.jpg",
+      "first_pair_id": "P07041",
+      "last_pair_id": "P07080",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0178.jpg",
+      "first_pair_id": "P07081",
+      "last_pair_id": "P07120",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0179.jpg",
+      "first_pair_id": "P07121",
+      "last_pair_id": "P07160",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0180.jpg",
+      "first_pair_id": "P07161",
+      "last_pair_id": "P07200",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0181.jpg",
+      "first_pair_id": "P07201",
+      "last_pair_id": "P07240",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0182.jpg",
+      "first_pair_id": "P07241",
+      "last_pair_id": "P07280",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0183.jpg",
+      "first_pair_id": "P07281",
+      "last_pair_id": "P07320",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0184.jpg",
+      "first_pair_id": "P07321",
+      "last_pair_id": "P07360",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0185.jpg",
+      "first_pair_id": "P07361",
+      "last_pair_id": "P07400",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0186.jpg",
+      "first_pair_id": "P07401",
+      "last_pair_id": "P07440",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0187.jpg",
+      "first_pair_id": "P07441",
+      "last_pair_id": "P07480",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0188.jpg",
+      "first_pair_id": "P07481",
+      "last_pair_id": "P07520",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0189.jpg",
+      "first_pair_id": "P07521",
+      "last_pair_id": "P07560",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0190.jpg",
+      "first_pair_id": "P07561",
+      "last_pair_id": "P07600",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0191.jpg",
+      "first_pair_id": "P07601",
+      "last_pair_id": "P07640",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0192.jpg",
+      "first_pair_id": "P07641",
+      "last_pair_id": "P07680",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0193.jpg",
+      "first_pair_id": "P07681",
+      "last_pair_id": "P07720",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0194.jpg",
+      "first_pair_id": "P07721",
+      "last_pair_id": "P07760",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0195.jpg",
+      "first_pair_id": "P07761",
+      "last_pair_id": "P07800",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0196.jpg",
+      "first_pair_id": "P07801",
+      "last_pair_id": "P07840",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0197.jpg",
+      "first_pair_id": "P07841",
+      "last_pair_id": "P07880",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0198.jpg",
+      "first_pair_id": "P07881",
+      "last_pair_id": "P07920",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0199.jpg",
+      "first_pair_id": "P07921",
+      "last_pair_id": "P07960",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0200.jpg",
+      "first_pair_id": "P07961",
+      "last_pair_id": "P08000",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0201.jpg",
+      "first_pair_id": "P08001",
+      "last_pair_id": "P08040",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0202.jpg",
+      "first_pair_id": "P08041",
+      "last_pair_id": "P08080",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0203.jpg",
+      "first_pair_id": "P08081",
+      "last_pair_id": "P08120",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0204.jpg",
+      "first_pair_id": "P08121",
+      "last_pair_id": "P08160",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0205.jpg",
+      "first_pair_id": "P08161",
+      "last_pair_id": "P08200",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0206.jpg",
+      "first_pair_id": "P08201",
+      "last_pair_id": "P08240",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0207.jpg",
+      "first_pair_id": "P08241",
+      "last_pair_id": "P08280",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0208.jpg",
+      "first_pair_id": "P08281",
+      "last_pair_id": "P08320",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0209.jpg",
+      "first_pair_id": "P08321",
+      "last_pair_id": "P08360",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0210.jpg",
+      "first_pair_id": "P08361",
+      "last_pair_id": "P08400",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0211.jpg",
+      "first_pair_id": "P08401",
+      "last_pair_id": "P08440",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0212.jpg",
+      "first_pair_id": "P08441",
+      "last_pair_id": "P08480",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0213.jpg",
+      "first_pair_id": "P08481",
+      "last_pair_id": "P08520",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0214.jpg",
+      "first_pair_id": "P08521",
+      "last_pair_id": "P08560",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0215.jpg",
+      "first_pair_id": "P08561",
+      "last_pair_id": "P08600",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0216.jpg",
+      "first_pair_id": "P08601",
+      "last_pair_id": "P08640",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0217.jpg",
+      "first_pair_id": "P08641",
+      "last_pair_id": "P08680",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0218.jpg",
+      "first_pair_id": "P08681",
+      "last_pair_id": "P08720",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0219.jpg",
+      "first_pair_id": "P08721",
+      "last_pair_id": "P08760",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0220.jpg",
+      "first_pair_id": "P08761",
+      "last_pair_id": "P08800",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0221.jpg",
+      "first_pair_id": "P08801",
+      "last_pair_id": "P08840",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0222.jpg",
+      "first_pair_id": "P08841",
+      "last_pair_id": "P08880",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0223.jpg",
+      "first_pair_id": "P08881",
+      "last_pair_id": "P08920",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0224.jpg",
+      "first_pair_id": "P08921",
+      "last_pair_id": "P08960",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0225.jpg",
+      "first_pair_id": "P08961",
+      "last_pair_id": "P09000",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0226.jpg",
+      "first_pair_id": "P09001",
+      "last_pair_id": "P09040",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0227.jpg",
+      "first_pair_id": "P09041",
+      "last_pair_id": "P09080",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0228.jpg",
+      "first_pair_id": "P09081",
+      "last_pair_id": "P09120",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0229.jpg",
+      "first_pair_id": "P09121",
+      "last_pair_id": "P09160",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0230.jpg",
+      "first_pair_id": "P09161",
+      "last_pair_id": "P09200",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0231.jpg",
+      "first_pair_id": "P09201",
+      "last_pair_id": "P09240",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0232.jpg",
+      "first_pair_id": "P09241",
+      "last_pair_id": "P09280",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0233.jpg",
+      "first_pair_id": "P09281",
+      "last_pair_id": "P09320",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0234.jpg",
+      "first_pair_id": "P09321",
+      "last_pair_id": "P09360",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0235.jpg",
+      "first_pair_id": "P09361",
+      "last_pair_id": "P09400",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0236.jpg",
+      "first_pair_id": "P09401",
+      "last_pair_id": "P09440",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0237.jpg",
+      "first_pair_id": "P09441",
+      "last_pair_id": "P09480",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0238.jpg",
+      "first_pair_id": "P09481",
+      "last_pair_id": "P09520",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0239.jpg",
+      "first_pair_id": "P09521",
+      "last_pair_id": "P09560",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0240.jpg",
+      "first_pair_id": "P09561",
+      "last_pair_id": "P09600",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0241.jpg",
+      "first_pair_id": "P09601",
+      "last_pair_id": "P09640",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0242.jpg",
+      "first_pair_id": "P09641",
+      "last_pair_id": "P09680",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0243.jpg",
+      "first_pair_id": "P09681",
+      "last_pair_id": "P09720",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0244.jpg",
+      "first_pair_id": "P09721",
+      "last_pair_id": "P09760",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0245.jpg",
+      "first_pair_id": "P09761",
+      "last_pair_id": "P09800",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0246.jpg",
+      "first_pair_id": "P09801",
+      "last_pair_id": "P09840",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0247.jpg",
+      "first_pair_id": "P09841",
+      "last_pair_id": "P09880",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0248.jpg",
+      "first_pair_id": "P09881",
+      "last_pair_id": "P09920",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0249.jpg",
+      "first_pair_id": "P09921",
+      "last_pair_id": "P09960",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0250.jpg",
+      "first_pair_id": "P09961",
+      "last_pair_id": "P10000",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0251.jpg",
+      "first_pair_id": "P10001",
+      "last_pair_id": "P10040",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0252.jpg",
+      "first_pair_id": "P10041",
+      "last_pair_id": "P10080",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0253.jpg",
+      "first_pair_id": "P10081",
+      "last_pair_id": "P10120",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0254.jpg",
+      "first_pair_id": "P10121",
+      "last_pair_id": "P10160",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0255.jpg",
+      "first_pair_id": "P10161",
+      "last_pair_id": "P10200",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0256.jpg",
+      "first_pair_id": "P10201",
+      "last_pair_id": "P10240",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0257.jpg",
+      "first_pair_id": "P10241",
+      "last_pair_id": "P10280",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0258.jpg",
+      "first_pair_id": "P10281",
+      "last_pair_id": "P10320",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0259.jpg",
+      "first_pair_id": "P10321",
+      "last_pair_id": "P10360",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0260.jpg",
+      "first_pair_id": "P10361",
+      "last_pair_id": "P10400",
+      "pair_count": 40
+    },
+    {
+      "contact_sheet": "contact_sheets\\contact_sheet_0261.jpg",
+      "first_pair_id": "P10401",
+      "last_pair_id": "P10417",
+      "pair_count": 17
+    }
+  ],
+  "cluster_review_sheets": [
+    "cluster_review_sheets\\cluster_review_sheet_0001.jpg",
+    "cluster_review_sheets\\cluster_review_sheet_0002.jpg",
+    "cluster_review_sheets\\cluster_review_sheet_0003.jpg",
+    "cluster_review_sheets\\cluster_review_sheet_0004.jpg"
+  ]
+}
