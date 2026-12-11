@@ -76,6 +76,16 @@ The project uses the SmallTrash-Net “detect underwater” Roboflow export, ver
 
 The canonical class map is [data/classes.yaml](data/classes.yaml). Dataset scripts support audit, distribution and box-size analysis, image-quality screening, annotation visualization, and exact/perceptual duplicate review. Measurements such as low contrast, blur, and perceptual similarity are triage heuristics, not definitive image labels.
 
+### Annotated dataset samples
+
+| `animal_fish` | `bag_plastic` |
+|---|---|
+| [![Fish annotation](reports/dataset_analysis/annotated_samples/class_01_03.jpg)](reports/dataset_analysis/annotated_samples/class_01_03.jpg) | [![Plastic bag annotation](reports/dataset_analysis/annotated_samples/class_05_02.jpg)](reports/dataset_analysis/annotated_samples/class_05_02.jpg) |
+
+| `bottle_plastic` | `tire_rubber` |
+|---|---|
+| [![Plastic bottle annotation](reports/dataset_analysis/annotated_samples/class_07_01.jpg)](reports/dataset_analysis/annotated_samples/class_07_01.jpg) | [![Rubber tire annotation](reports/dataset_analysis/annotated_samples/class_11_02.jpg)](reports/dataset_analysis/annotated_samples/class_11_02.jpg) |
+
 Training-only balancing adds 894 samples in the prepared local dataset through at most one horizontal flip per selected source image plus mild brightness jitter. Validation and test data are not augmented. The procedure reduces some class gaps but does not eliminate imbalance; for example, `animal_fish` remains represented by 46 training images after augmentation.
 
 Split independence also deserves care. The audit found zero byte-identical cross-split groups but 10,417 perceptual candidate pairs. Five representatives were manually reviewed; four appeared likely to be near-identical or adjacent frames. The supplied test membership is retained, but possible video-frame overlap means test results should be interpreted with provenance and split limitations in mind. See the [similarity review](reports/dataset_analysis/split_leakage/cross_split_similarity_summary.md) and [group-aware evaluation proposal](reports/dataset_analysis/split_leakage/leakage_safe_evaluation_proposal.md).
