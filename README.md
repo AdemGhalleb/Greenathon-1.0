@@ -76,7 +76,7 @@ The project uses the SmallTrash-Net “detect underwater” Roboflow export, ver
 
 The canonical class map is [data/classes.yaml](data/classes.yaml). Dataset scripts support audit, distribution and box-size analysis, image-quality screening, annotation visualization, and exact/perceptual duplicate review. Measurements such as low contrast, blur, and perceptual similarity are triage heuristics, not definitive image labels.
 
-### Annotated dataset samples
+### Experimentation
 
 | `animal_fish` | `bag_plastic` |
 |---|---|
